@@ -15,6 +15,7 @@ const authRoutes = require("./routes/authRoutes");
 const roleRoutes = require("./routes/roleRoutes");
 const ticketRoutes = require("./routes/ticketRoutes");
 const messageRoutes = require("./routes/messageRoutes");
+const queueRoutes = require("./routes/queueRoutes");
 
 const socketHandler = require("./sockets/socketHandler");
 const notificationRoutes = require("./routes/notificationRoutes");
@@ -48,6 +49,7 @@ app.use("/api/roles", roleRoutes);
 app.use("/api/tickets", ticketRoutes);
 app.use("/api/tickets", messageRoutes);
 app.use("/api/notifications", notificationRoutes);
+app.use("/api/admin/queues", queueRoutes);
 
 // Health check
 app.get("/api/health", (req, res) => {
