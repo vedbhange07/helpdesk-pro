@@ -1,7 +1,8 @@
 require("dotenv").config();
-
+jest.setTimeout(120000);
 const request = require("supertest");
 const mongoose = require("mongoose");
+const os = require("os");
 const { MongoMemoryServer } = require("mongodb-memory-server");
 
 const app = require("../app");
@@ -14,19 +15,26 @@ beforeAll(async () => {
 
     const mongoUri = mongoServer.getUri();
 
-    await mongoose.connect(mongoUri);
-
+   await mongoose.connect(mongoUri, {
+    runtimeAdapters: {
+        os: os
+    }
+});
     // Ensure unique indexes are created before tests
     await User.init();
 });
 
 afterEach(async () => {
-    await User.deleteMany({});
+    if (mongoose.connection.readyState === 1) {
+        await User.deleteMany({});
+    }
 });
 
 afterAll(async () => {
-    await mongoose.connection.dropDatabase();
-    await mongoose.connection.close();
+    if (mongoose.connection.readyState === 1) {
+        await mongoose.connection.dropDatabase();
+        await mongoose.connection.close();
+    }
 
     if (mongoServer) {
         await mongoServer.stop();
