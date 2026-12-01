@@ -244,5 +244,70 @@ describe("Ticket API Tests", () => {
         expect(res.body.success).toBe(true);
         expect(res.body.ticket._id).toBe(ticket._id.toString());
     });
+        // 10. Customer cannot access assigned tickets endpoint
+    test("Customer should not access assigned tickets endpoint", async () => {
+        const res = await request(app)
+            .get("/api/tickets/assigned")
+            .set("Authorization", `Bearer ${customerToken}`);
+
+        expect(res.statusCode).toBe(403);
+        expect(res.body.success).toBe(false);
+    });
+
+    // 11. Agent can access assigned tickets endpoint
+    test("Agent should access assigned tickets endpoint", async () => {
+        const res = await request(app)
+            .get("/api/tickets/assigned")
+            .set("Authorization", `Bearer ${agentToken}`);
+
+        expect(res.statusCode).toBe(200);
+        expect(res.body.success).toBe(true);
+        expect(res.body.tickets).toBeDefined();
+    });
+
+    // 12. Agent cannot view unassigned ticket
+    test("Agent should not access an unassigned ticket", async () => {
+        const ticket = await Ticket.create({
+            title: "Unassigned ticket access test",
+            description: "Testing agent access to unassigned tickets.",
+            customer: customer._id
+        });
+
+        const res = await request(app)
+            .get(`/api/tickets/${ticket._id}`)
+            .set("Authorization", `Bearer ${agentToken}`);
+
+        expect(res.statusCode).toBe(404);
+        expect(res.body.success).toBe(false);
+    });
+
+    // 13. Customer cannot update ticket status
+    test("Customer should not update ticket status", async () => {
+        const ticket = await Ticket.create({
+            title: "Customer status restriction",
+            description: "Customer should not be allowed to change status.",
+            customer: customer._id
+        });
+
+        const res = await request(app)
+            .patch(`/api/tickets/${ticket._id}/status`)
+            .set("Authorization", `Bearer ${customerToken}`)
+            .send({
+                status: "resolved"
+            });
+
+        expect(res.statusCode).toBe(403);
+        expect(res.body.success).toBe(false);
+    });
+
+    // 14. Reject invalid ticket ID
+    test("Should reject invalid ticket ID", async () => {
+        const res = await request(app)
+            .get("/api/tickets/invalid-ticket-id")
+            .set("Authorization", `Bearer ${customerToken}`);
+
+        expect(res.statusCode).toBe(400);
+        expect(res.body.success).toBe(false);
+    });
 
 });
