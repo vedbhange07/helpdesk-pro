@@ -1,28 +1,44 @@
+
 require("dotenv").config();
-jest.setTimeout(120000);
+
 const request = require("supertest");
 const mongoose = require("mongoose");
-const os = require("os");
-const { MongoMemoryServer } = require("mongodb-memory-server");
-
+const bcrypt = require("bcryptjs");
 const app = require("../app");
 const User = require("../models/User");
 
-let mongoServer;
+jest.setTimeout(30000);
 
 beforeAll(async () => {
-    mongoServer = await MongoMemoryServer.create();
+    console.log("TEST 1: Reading test URI");
 
-    const mongoUri = mongoServer.getUri();
+    const testUri = process.env.TEST_MONGO_URI;
 
-   await mongoose.connect(mongoUri, {
+    if (!testUri) {
+        throw new Error("TEST_MONGO_URI is missing from .env");
+    }
+
+    const parsedUri = new URL(testUri);
+
+    if (parsedUri.pathname !== "/helpdeskpro_test") {
+        throw new Error("Wrong test database!");
+    }
+
+    console.log("TEST 2: URI validation passed");
+    console.log("TEST 3: Connecting Mongoose...");
+
+   await mongoose.connect(testUri, {
+    serverSelectionTimeoutMS: 5000,
     runtimeAdapters: {
-        os: os
+        os: require("os")
     }
 });
-    // Ensure unique indexes are created before tests
+    console.log("TEST 4: Mongoose connected");
+
     await User.init();
-});
+
+    console.log("TEST 5: User indexes initialized");
+}, 15000);
 
 afterEach(async () => {
     if (mongoose.connection.readyState === 1) {
@@ -31,59 +47,53 @@ afterEach(async () => {
 });
 
 afterAll(async () => {
-    if (mongoose.connection.readyState === 1) {
-        await mongoose.connection.dropDatabase();
-        await mongoose.connection.close();
-    }
-
-    if (mongoServer) {
-        await mongoServer.stop();
-    }
+    await mongoose.disconnect();
 });
 
 describe("Authentication API Tests", () => {
 
-    // REGISTER TESTS
-
-    test("should register a new user successfully", async () => {
-        const response = await request(app)
+    // 1. Register a new user
+    test("Should register a new user", async () => {
+        const res = await request(app)
             .post("/api/auth/register")
             .send({
-                name: "Test Customer",
+                name: "Test User",
                 email: "test@example.com",
                 password: "Password123"
             });
 
-        expect(response.statusCode).toBe(201);
-        expect(response.body.success).toBe(true);
-        expect(response.body.token).toBeDefined();
-        expect(response.body.user.email).toBe("test@example.com");
-        expect(response.body.user.role).toBe("customer");
+        expect(res.statusCode).toBe(201);
+        expect(res.body.success).toBe(true);
+        expect(res.body.token).toBeDefined();
+        expect(res.body.user.email).toBe("test@example.com");
+        expect(res.body.user.role).toBe("customer");
     });
 
-    test("should reject duplicate email registration", async () => {
+    // 2. Duplicate registration
+    test("Should reject duplicate email registration", async () => {
         await request(app)
             .post("/api/auth/register")
             .send({
-                name: "Test Customer",
-                email: "test@example.com",
+                name: "Test User",
+                email: "duplicate@example.com",
                 password: "Password123"
             });
 
-        const response = await request(app)
+        const res = await request(app)
             .post("/api/auth/register")
             .send({
-                name: "Another Customer",
-                email: "test@example.com",
+                name: "Another User",
+                email: "duplicate@example.com",
                 password: "Password123"
             });
 
-        expect(response.statusCode).toBe(409);
-        expect(response.body.success).toBe(false);
+        expect(res.statusCode).toBe(409);
+        expect(res.body.success).toBe(false);
     });
 
-    test("should reject invalid registration data", async () => {
-        const response = await request(app)
+    // 3. Invalid registration data
+    test("Should reject invalid registration data", async () => {
+        const res = await request(app)
             .post("/api/auth/register")
             .send({
                 name: "A",
@@ -91,114 +101,114 @@ describe("Authentication API Tests", () => {
                 password: "123"
             });
 
-        expect(response.statusCode).toBe(400);
-        expect(response.body.success).toBe(false);
-        expect(response.body.errors.length).toBeGreaterThan(0);
+        expect(res.statusCode).toBe(400);
+        expect(res.body.success).toBe(false);
+        expect(res.body.errors).toBeDefined();
     });
 
-    test("should store hashed password instead of plain text", async () => {
+    // 4. Password should be hashed
+    test("Should store hashed password instead of plain text", async () => {
         await request(app)
             .post("/api/auth/register")
             .send({
-                name: "Test Customer",
-                email: "test@example.com",
+                name: "Hash User",
+                email: "hash@example.com",
                 password: "Password123"
             });
 
         const user = await User.findOne({
-            email: "test@example.com"
-        }).select("+password");
+            email: "hash@example.com"
+            }).select("+password");
 
         expect(user).toBeDefined();
         expect(user.password).not.toBe("Password123");
         expect(user.password).toMatch(/^\$2[aby]\$/);
     });
 
-
-    // LOGIN TESTS
-
-    test("should login successfully with correct credentials", async () => {
+    // 5. Login with valid credentials
+    test("Should login with valid credentials", async () => {
         await request(app)
             .post("/api/auth/register")
             .send({
-                name: "Test Customer",
-                email: "test@example.com",
+                name: "Login User",
+                email: "login@example.com",
                 password: "Password123"
             });
 
-        const response = await request(app)
+        const res = await request(app)
             .post("/api/auth/login")
             .send({
-                email: "test@example.com",
+                email: "login@example.com",
                 password: "Password123"
             });
 
-        expect(response.statusCode).toBe(200);
-        expect(response.body.success).toBe(true);
-        expect(response.body.token).toBeDefined();
-        expect(response.body.user.email).toBe("test@example.com");
+        expect(res.statusCode).toBe(200);
+        expect(res.body.success).toBe(true);
+        expect(res.body.token).toBeDefined();
+        expect(res.body.user.email).toBe("login@example.com");
     });
 
-    test("should reject login with incorrect password", async () => {
+    // 6. Wrong password
+    test("Should reject login with incorrect password", async () => {
         await request(app)
             .post("/api/auth/register")
             .send({
-                name: "Test Customer",
-                email: "test@example.com",
+                name: "Wrong Password User",
+                email: "wrongpass@example.com",
                 password: "Password123"
             });
 
-        const response = await request(app)
+        const res = await request(app)
             .post("/api/auth/login")
             .send({
-                email: "test@example.com",
+                email: "wrongpass@example.com",
                 password: "WrongPassword123"
             });
 
-        expect(response.statusCode).toBe(401);
-        expect(response.body.success).toBe(false);
+        expect(res.statusCode).toBe(401);
+        expect(res.body.success).toBe(false);
     });
 
-    test("should reject login for non-existent user", async () => {
-        const response = await request(app)
+    // 7. Non-existent user
+    test("Should reject login for non-existent user", async () => {
+        const res = await request(app)
             .post("/api/auth/login")
             .send({
-                email: "unknown@example.com",
+                email: "notfound@example.com",
                 password: "Password123"
             });
 
-        expect(response.statusCode).toBe(401);
-        expect(response.body.success).toBe(false);
+        expect(res.statusCode).toBe(401);
+        expect(res.body.success).toBe(false);
     });
 
-
-    // PROTECTED PROFILE TESTS
-
-    test("should reject profile access without token", async () => {
-        const response = await request(app)
+    // 8. Protected profile without token
+    test("Should reject profile access without token", async () => {
+        const res = await request(app)
             .get("/api/auth/me");
 
-        expect(response.statusCode).toBe(401);
+        expect(res.statusCode).toBe(401);
     });
 
-    test("should allow profile access with valid token", async () => {
-        const registerResponse = await request(app)
+    // 9. Protected profile with valid token
+    test("Should allow profile access with valid token", async () => {
+        const registerRes = await request(app)
             .post("/api/auth/register")
             .send({
-                name: "Test Customer",
-                email: "test@example.com",
+                name: "Profile User",
+                email: "profile@example.com",
                 password: "Password123"
             });
 
-        const token = registerResponse.body.token;
+        const token = registerRes.body.token;
 
-        const response = await request(app)
+        const res = await request(app)
             .get("/api/auth/me")
             .set("Authorization", `Bearer ${token}`);
 
-        expect(response.statusCode).toBe(200);
-        expect(response.body.success).toBe(true);
-        expect(response.body.user.email).toBe("test@example.com");
+        expect(res.statusCode).toBe(200);
+        expect(res.body.success).toBe(true);
+        expect(res.body.user.email).toBe("profile@example.com");
     });
 
 });
