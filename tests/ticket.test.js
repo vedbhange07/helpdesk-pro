@@ -1,4 +1,6 @@
-
+jest.mock("../services/notificationService", () =>
+    jest.fn().mockResolvedValue({ id: "mock-notification-job" })
+);
 require("dotenv").config();
 
 const request = require("supertest");
@@ -346,6 +348,28 @@ describe("Ticket API Tests", () => {
 
         expect(res.statusCode).toBe(400);
         expect(res.body.success).toBe(false);
+    });
+        // 18. Admin assigns ticket to an active agent
+    test("Admin should assign a ticket to an active agent", async () => {
+        const ticket = await Ticket.create({
+            title: "Assignment lifecycle test",
+            description: "Testing admin assignment to an active agent.",
+            customer: customer._id
+        });
+
+        const res = await request(app)
+            .put(`/api/tickets/${ticket._id}/assign`)
+            .set("Authorization", `Bearer ${adminToken}`)
+            .send({
+                agentId: agent._id
+            });
+
+        expect(res.statusCode).toBe(200);
+        expect(res.body.success).toBe(true);
+        expect(res.body.ticket.assignedAgent._id).toBe(agent._id.toString());
+
+        const savedTicket = await Ticket.findById(ticket._id);
+        expect(savedTicket.assignedAgent.toString()).toBe(agent._id.toString());
     });
 
 });
