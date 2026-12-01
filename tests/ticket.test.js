@@ -309,5 +309,43 @@ describe("Ticket API Tests", () => {
         expect(res.statusCode).toBe(400);
         expect(res.body.success).toBe(false);
     });
+        // 15. Agent cannot assign tickets
+    test("Agent should not assign tickets", async () => {
+        const res = await request(app)
+            .put(`/api/tickets/${customer._id}/assign`)
+            .set("Authorization", `Bearer ${agentToken}`)
+            .send({
+                agentId: agent._id
+            });
+
+        expect(res.statusCode).toBe(403);
+        expect(res.body.success).toBe(false);
+    });
+
+    // 16. Customer cannot assign tickets
+    test("Customer should not assign tickets", async () => {
+        const res = await request(app)
+            .put(`/api/tickets/${customer._id}/assign`)
+            .set("Authorization", `Bearer ${customerToken}`)
+            .send({
+                agentId: agent._id
+            });
+
+        expect(res.statusCode).toBe(403);
+        expect(res.body.success).toBe(false);
+    });
+
+    // 17. Reject invalid ticket status
+    test("Should reject an invalid ticket status", async () => {
+        const res = await request(app)
+            .patch(`/api/tickets/${customer._id}/status`)
+            .set("Authorization", `Bearer ${agentToken}`)
+            .send({
+                status: "open"
+            });
+
+        expect(res.statusCode).toBe(400);
+        expect(res.body.success).toBe(false);
+    });
 
 });
