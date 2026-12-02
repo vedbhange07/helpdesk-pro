@@ -27,7 +27,42 @@ const validateRequest = (req, res, next) => {
 
     next();
 };
-
+/**
+ * @swagger
+ * /api/auth/register:
+ *   post:
+ *     summary: Register a new customer
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *               - email
+ *               - password
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: Vedant
+ *               email:
+ *                 type: string
+ *                 example: vedant@example.com
+ *               password:
+ *                 type: string
+ *                 example: Password123
+ *     responses:
+ *       201:
+ *         description: Registration successful
+ *       400:
+ *         description: Validation error
+ *       409:
+ *         description: Email already registered
+ *       500:
+ *         description: Internal server error
+ */
 // Register API
 router.post(
     "/register",
@@ -51,7 +86,38 @@ router.post(
     validateRequest,
     registerUser
 );
-
+/**
+ * @swagger
+ * /api/auth/login:
+ *   post:
+ *     summary: Login user
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 example: vedant@example.com
+ *               password:
+ *                 type: string
+ *                 example: Password123
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *       401:
+ *         description: Invalid email or password
+ *       403:
+ *         description: Account is inactive
+ *       400:
+ *         description: Validation error
+ */
 // Login API
 router.post(
     "/login",
@@ -70,6 +136,22 @@ router.post(
     validateRequest,
     loginUser
 );
+/**
+ * @swagger
+ * /api/auth/me:
+ *   get:
+ *     summary: Get logged-in user profile
+ *     tags: [Authentication]
+ *     security:
+ *       - BearerAuth: []
+ *     responses:
+ *       200:
+ *         description: User profile retrieved successfully
+ *       401:
+ *         description: Unauthorized - Invalid or missing token
+ *       500:
+ *         description: Internal server error
+ */
 router.get("/me", protect, getProfile);
 
 module.exports = router;

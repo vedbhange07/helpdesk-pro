@@ -32,6 +32,202 @@ const validateRequest = (req, res, next) => {
     next();
 };
 
+/**
+ * @swagger
+ * tags:
+ *   name: Tickets
+ *   description: Ticket management APIs
+ */
+
+/**
+ * @swagger
+ * /api/tickets/:
+ *   post:
+ *     summary: Create a new support ticket
+ *     tags: [Tickets]
+ *     security:
+ *       - BearerAuth: []
+ *     description: Customer-only endpoint.
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - title
+ *               - description
+ *             properties:
+ *               title:
+ *                 type: string
+ *                 example: Login problem
+ *               description:
+ *                 type: string
+ *                 example: I cannot log in to my account.
+ *               priority:
+ *                 type: string
+ *                 enum: [low, medium, high, urgent]
+ *                 default: medium
+ *     responses:
+ *       201:
+ *         description: Ticket created successfully
+ *       400:
+ *         description: Validation error
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Customer role required
+ */
+
+/**
+ * @swagger
+ * /api/tickets/my-tickets:
+ *   get:
+ *     summary: Get tickets created by the logged-in customer
+ *     tags: [Tickets]
+ *     security:
+ *       - BearerAuth: []
+ *     description: Customer-only endpoint.
+ *     responses:
+ *       200:
+ *         description: Customer tickets retrieved successfully
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Customer role required
+ */
+
+/**
+ * @swagger
+ * /api/tickets/{ticketId}/assign:
+ *   put:
+ *     summary: Assign a ticket to a support agent
+ *     tags: [Tickets]
+ *     security:
+ *       - BearerAuth: []
+ *     description: Admin-only endpoint. The selected user must be an active agent.
+ *     parameters:
+ *       - in: path
+ *         name: ticketId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB ticket ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - agentId
+ *             properties:
+ *               agentId:
+ *                 type: string
+ *                 example: 65f123456789abcdef123456
+ *     responses:
+ *       200:
+ *         description: Ticket assigned successfully
+ *       400:
+ *         description: Invalid agent or validation error
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Admin role required
+ *       404:
+ *         description: Ticket not found
+ */
+
+/**
+ * @swagger
+ * /api/tickets/assigned:
+ *   get:
+ *     summary: Get tickets assigned to the logged-in agent
+ *     tags: [Tickets]
+ *     security:
+ *       - BearerAuth: []
+ *     description: Agent-only endpoint.
+ *     responses:
+ *       200:
+ *         description: Assigned tickets retrieved successfully
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Agent role required
+ */
+
+/**
+ * @swagger
+ * /api/tickets/{ticketId}:
+ *   get:
+ *     summary: Get a ticket by ID
+ *     tags: [Tickets]
+ *     security:
+ *       - BearerAuth: []
+ *     description: Admins can view any ticket. Customers and agents can only view their own or assigned tickets respectively.
+ *     parameters:
+ *       - in: path
+ *         name: ticketId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB ticket ID
+ *     responses:
+ *       200:
+ *         description: Ticket retrieved successfully
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Access denied
+ *       404:
+ *         description: Ticket not found
+ */
+
+/**
+ * @swagger
+ * /api/tickets/{ticketId}/status:
+ *   patch:
+ *     summary: Update ticket status
+ *     tags: [Tickets]
+ *     security:
+ *       - BearerAuth: []
+ *     description: Only the assigned agent can update the ticket status.
+ *     parameters:
+ *       - in: path
+ *         name: ticketId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB ticket ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - status
+ *             properties:
+ *               status:
+ *                 type: string
+ *                 enum: [in-progress, resolved]
+ *                 example: in-progress
+ *     responses:
+ *       200:
+ *         description: Ticket status updated successfully
+ *       400:
+ *         description: Invalid status
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Agent role required
+ *       404:
+ *         description: Ticket not found or not assigned to this agent
+ *       409:
+ *         description: Ticket has already been completed
+ */
+
+
 // CREATE TICKET - Customer only
 router.post(
     "/",
