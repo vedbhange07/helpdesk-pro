@@ -6,6 +6,7 @@ require("dotenv").config();
 const request = require("supertest");
 const mongoose = require("mongoose");
 const app = require("../app");
+const createNotification = require("../services/notificationService");
 
 const User = require("../models/User");
 const Ticket = require("../models/Ticket");
@@ -108,6 +109,9 @@ afterAll(async () => {
 });
 
 describe("Ticket API Tests", () => {
+        beforeEach(() => {
+        createNotification.mockClear();
+    });
 
     // 1. Create ticket successfully
     test("Customer should create a ticket successfully", async () => {
@@ -370,6 +374,157 @@ describe("Ticket API Tests", () => {
 
         const savedTicket = await Ticket.findById(ticket._id);
         expect(savedTicket.assignedAgent.toString()).toBe(agent._id.toString());
+    });
+        // 19. Complete ticket lifecycle
+    test("Ticket should complete the full lifecycle", async () => {
+        // Create ticket
+        const ticket = await Ticket.create({
+            title: "Full lifecycle test",
+            description: "Testing the complete ticket workflow.",
+            customer: customer._id
+        });
+
+        // Admin assigns ticket to agent
+        const assignRes = await request(app)
+            .put(`/api/tickets/${ticket._id}/assign`)
+            .set("Authorization", `Bearer ${adminToken}`)
+            .send({
+                agentId: agent._id
+            });
+
+        expect(assignRes.statusCode).toBe(200);
+        expect(assignRes.body.ticket.assignedAgent._id)
+            .toBe(agent._id.toString());
+
+        // Agent updates status to in-progress
+        const progressRes = await request(app)
+            .patch(`/api/tickets/${ticket._id}/status`)
+            .set("Authorization", `Bearer ${agentToken}`)
+            .send({
+                status: "in-progress"
+            });
+
+        expect(progressRes.statusCode).toBe(200);
+        expect(progressRes.body.ticket.status).toBe("in-progress");
+
+        // Agent resolves ticket
+        const resolveRes = await request(app)
+            .patch(`/api/tickets/${ticket._id}/status`)
+            .set("Authorization", `Bearer ${agentToken}`)
+            .send({
+                status: "resolved"
+            });
+
+        expect(resolveRes.statusCode).toBe(200);
+        expect(resolveRes.body.ticket.status).toBe("resolved");
+
+        // Verify persisted status in MongoDB
+        const savedTicket = await Ticket.findById(ticket._id);
+
+        expect(savedTicket.status).toBe("resolved");
+        expect(savedTicket.assignedAgent.toString())
+            .toBe(agent._id.toString());
+
+        // Customer verifies final status
+        const customerRes = await request(app)
+            .get(`/api/tickets/${ticket._id}`)
+            .set("Authorization", `Bearer ${customerToken}`);
+
+        expect(customerRes.statusCode).toBe(200);
+        expect(customerRes.body.ticket.status).toBe("resolved");
+
+        // Notification service should have been called:
+        // 1. Ticket assignment
+        // 2. In-progress status update
+        // 3. Resolved status update
+        expect(createNotification).toHaveBeenCalledTimes(3);
+    });
+        // 20. Resolved ticket cannot be modified again
+    test("Resolved ticket should reject further status updates", async () => {
+        const ticket = await Ticket.create({
+            title: "Resolved ticket protection",
+            description: "Testing protection against modifying resolved tickets.",
+            customer: customer._id
+        });
+
+        // Admin assigns ticket
+        const assignRes = await request(app)
+            .put(`/api/tickets/${ticket._id}/assign`)
+            .set("Authorization", `Bearer ${adminToken}`)
+            .send({
+                agentId: agent._id
+            });
+
+        expect(assignRes.statusCode).toBe(200);
+
+        // Agent resolves ticket
+        const resolveRes = await request(app)
+            .patch(`/api/tickets/${ticket._id}/status`)
+            .set("Authorization", `Bearer ${agentToken}`)
+            .send({
+                status: "resolved"
+            });
+
+        expect(resolveRes.statusCode).toBe(200);
+        expect(resolveRes.body.ticket.status).toBe("resolved");
+
+        // Agent tries to change resolved ticket back to in-progress
+        const reopenRes = await request(app)
+            .patch(`/api/tickets/${ticket._id}/status`)
+            .set("Authorization", `Bearer ${agentToken}`)
+            .send({
+                status: "in-progress"
+            });
+
+        expect(reopenRes.statusCode).toBe(409);
+        expect(reopenRes.body.success).toBe(false);
+
+        // Verify ticket remains resolved in MongoDB
+        const savedTicket = await Ticket.findById(ticket._id);
+
+        expect(savedTicket.status).toBe("resolved");
+
+        // Assignment + resolution only; rejected update should not notify
+        expect(createNotification).toHaveBeenCalledTimes(2);
+    });
+        // 21. Inactive agent cannot be assigned a ticket
+    test("Admin should not assign tickets to inactive agents", async () => {
+        const inactiveAgent = await User.create({
+            name: "Inactive Agent",
+            email: "inactiveagent@test.com",
+            password: "TestPassword123",
+            role: "agent",
+            isActive: false
+        });
+
+        const ticket = await Ticket.create({
+            title: "Inactive agent assignment test",
+            description: "Testing assignment rejection for inactive agent.",
+            customer: customer._id
+        });
+
+        try {
+            const res = await request(app)
+                .put(`/api/tickets/${ticket._id}/assign`)
+                .set("Authorization", `Bearer ${adminToken}`)
+                .send({
+                    agentId: inactiveAgent._id
+                });
+
+            expect(res.statusCode).toBe(400);
+            expect(res.body.success).toBe(false);
+
+            // Verify ticket remains unassigned
+            const savedTicket = await Ticket.findById(ticket._id);
+
+            expect(savedTicket.assignedAgent).toBeNull();
+
+            // Notification should not be sent
+            expect(createNotification).not.toHaveBeenCalled();
+
+        } finally {
+            await User.deleteOne({ _id: inactiveAgent._id });
+        }
     });
 
 });
