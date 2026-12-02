@@ -14,6 +14,15 @@ const generateToken = require("../utils/generateToken");
 const mockWorkerInstances = [];
 
 jest.mock("bullmq", () => ({
+    Queue: jest.fn(() => ({
+        add: jest.fn(),
+        getJob: jest.fn(),
+        getJobs: jest.fn(),
+        getJobCounts: jest.fn(),
+        close: jest.fn(),
+        on: jest.fn()
+    })),
+
     Worker: jest.fn((queueName, processor, options) => {
         const worker = {
             queueName,
@@ -27,7 +36,6 @@ jest.mock("bullmq", () => ({
         return worker;
     })
 }));
-
 const createNotificationWorker =
     require("../workers/notificationWorker");
 
