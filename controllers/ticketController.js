@@ -39,16 +39,33 @@ const getMyTickets = async (req, res) => {
         const page = Math.max(1, parseInt(req.query.page, 10) || 1);
         const limit = 10;
         const skip = (page - 1) * limit;
+
         const tickets = await Ticket.find({
-    customer: req.user._id
-})
-    .select("title description customer assignedAgent priority status createdAt updatedAt")
-    .populate("customer", "name email")
-    .populate("assignedAgent", "name email")
-    .sort({ createdAt: -1 })
-    .skip(skip)
-    .limit(limit)
-    .lean();
+            customer: req.user._id
+        })
+            .select("title description customer assignedAgent priority status createdAt updatedAt")
+            .populate("customer", "name email")
+            .populate("assignedAgent", "name email")
+            .sort({ createdAt: -1 })
+            .skip(skip)
+            .limit(limit)
+            .lean();
+
+        const totalTickets = await Ticket.countDocuments({
+            customer: req.user._id
+        });
+
+        return res.status(200).json({
+            success: true,
+            count: tickets.length,
+            totalTickets,
+            currentPage: page,
+            totalPages: Math.ceil(totalTickets / limit),
+            hasNextPage: page < Math.ceil(totalTickets / limit),
+            hasPrevPage: page > 1,
+            tickets
+        });
+
     } catch (error) {
         console.error("Get tickets error:", error.message);
 
@@ -125,6 +142,9 @@ const assignTicket = async (req, res) => {
 // GET TICKETS ASSIGNED TO LOGGED-IN AGENT
 const getAssignedTickets = async (req, res) => {
     try {
+        const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+        const limit = 10;
+        const skip = (page - 1) * limit;
         const tickets = await Ticket.find({
     assignedAgent: req.user._id
 })
@@ -132,13 +152,23 @@ const getAssignedTickets = async (req, res) => {
     .populate("customer", "name email")
     .populate("assignedAgent", "name email")
     .sort({ createdAt: -1 })
+    .skip(skip)
+    .limit(limit)
     .lean();
+        const totalTickets = await Ticket.countDocuments({
+        assignedAgent: req.user._id
+    });
 
-        return res.status(200).json({
-            success: true,
-            count: tickets.length,
-            tickets
-        });
+       return res.status(200).json({
+    success: true,
+    count: tickets.length,
+    totalTickets,
+    currentPage: page,
+    totalPages: Math.ceil(totalTickets / limit),
+    hasNextPage: page < Math.ceil(totalTickets / limit),
+    hasPrevPage: page > 1,
+    tickets
+});
 
     } catch (error) {
         console.error("Get assigned tickets error:", error.message);
