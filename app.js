@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
+const logger = require("./utils/logger");
 const mongoSanitize = require("express-mongo-sanitize");
 
 const swaggerUi = require("swagger-ui-express");
@@ -60,8 +61,14 @@ app.use((req, res, next) => {
     next();
 });
 
-app.use(morgan("dev"));
-
+// HTTP Request Logging using Morgan + Winston
+app.use(
+    morgan("dev", {
+        stream: {
+            write: (message) => logger.info(message.trim())
+        }
+    })
+);
 // General API Rate Limiting
 app.use("/api", apiLimiter);
 

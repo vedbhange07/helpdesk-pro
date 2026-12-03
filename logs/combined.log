@@ -1,0 +1,4 @@
+{"level":"error","message":"Test error message","timestamp":"2026-12-03 23:52:17"}
+{"level":"warn","message":"Test warning message","timestamp":"2026-12-03 23:52:17"}
+{"level":"info","message":"Test info message","timestamp":"2026-12-03 23:52:17"}
+{"level":"debug","message":"Test debug message","timestamp":"2026-12-03 23:52:17"}
