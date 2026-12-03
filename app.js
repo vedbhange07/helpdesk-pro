@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
+const mongoSanitize = require("express-mongo-sanitize");
 
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./config/swagger");
@@ -12,14 +13,57 @@ const ticketRoutes = require("./routes/ticketRoutes");
 const messageRoutes = require("./routes/messageRoutes");
 const notificationRoutes = require("./routes/notificationRoutes");
 const queueRoutes = require("./routes/queueRoutes");
+const apiLimiter = require("./middleware/apiLimiter");
 
 const app = express();
 
-// Middleware
-app.use(express.json());
-app.use(cors());
+// Security Middleware
 app.use(helmet());
+
+const allowedOrigins = [
+    process.env.CLIENT_URL
+];
+
+app.use(cors({
+    origin: (origin, callback) => {
+        // Allow requests without an Origin header (Postman, server-to-server)
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("Not allowed by CORS"));
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
+    allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
+app.use(express.json({
+    limit: "10kb"
+}));
+// MongoDB NoSQL Injection Protection
+app.use((req, res, next) => {
+    if (req.body && typeof req.body === "object") {
+        mongoSanitize.sanitize(req.body);
+    }
+
+    if (req.query && typeof req.query === "object") {
+        const sanitizedQuery = mongoSanitize.sanitize(req.query);
+
+        Object.defineProperty(req, "query", {
+            value: sanitizedQuery,
+            writable: true,
+            configurable: true,
+            enumerable: true
+        });
+    }
+
+    next();
+});
+
 app.use(morgan("dev"));
+
+// General API Rate Limiting
+app.use("/api", apiLimiter);
 
 // Swagger API Documentation
 app.use(

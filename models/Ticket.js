@@ -51,7 +51,10 @@ const ticketSchema = new mongoose.Schema(
         timestamps: true
     }
 );
+// Performance indexes
+ticketSchema.index({ customer: 1, createdAt: -1 });
 
+ticketSchema.index({ assignedAgent: 1, createdAt: -1 });
 const Ticket = mongoose.model("Ticket", ticketSchema);
 
 module.exports = Ticket;

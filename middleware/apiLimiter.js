@@ -2,10 +2,13 @@
 const rateLimit = require("express-rate-limit");
 
 const apiLimiter = rateLimit({
-    windowMs: 15 * 60 * 1000, // 15 minutes
-    limit: 100, // Maximum 100 requests
+    windowMs: 15 * 60 * 1000,
+    limit: 100,
     standardHeaders: "draft-8",
     legacyHeaders: false,
+
+    // Disable rate limiting during automated tests only
+    skip: () => process.env.NODE_ENV === "test",
 
     message: {
         success: false,

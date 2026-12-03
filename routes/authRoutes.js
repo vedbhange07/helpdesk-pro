@@ -1,6 +1,7 @@
 const express = require("express");
 const { body, validationResult } = require("express-validator");
 const protect = require("../middleware/authMiddleware");
+const authLimiter = require("../middleware/authLimiter");
 
 
 const {
@@ -66,6 +67,7 @@ const validateRequest = (req, res, next) => {
 // Register API
 router.post(
     "/register",
+    authLimiter,
     [
         body("name")
             .trim()
@@ -121,6 +123,7 @@ router.post(
 // Login API
 router.post(
     "/login",
+    authLimiter,
     [
         body("email")
             .trim()
