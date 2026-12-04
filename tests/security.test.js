@@ -1,5 +1,18 @@
 const mongoSanitize = require("express-mongo-sanitize");
 const request = require("supertest");
+
+jest.mock("../services/healthService", () => ({
+    getSystemHealth: jest.fn().mockResolvedValue({
+        status: "healthy",
+        timestamp: "2026-12-04T00:00:00.000Z",
+        services: {
+            mongodb: { status: "connected" },
+            redis: { status: "connected" },
+            notificationWorker: { status: "running" }
+        }
+    })
+}));
+
 const app = require("../app");
 
 describe("API Security Tests", () => {

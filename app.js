@@ -16,6 +16,7 @@ const notificationRoutes = require("./routes/notificationRoutes");
 const queueRoutes = require("./routes/queueRoutes");
 const apiLimiter = require("./middleware/apiLimiter");
 const errorMiddleware = require("./middleware/errorMiddleware");
+const healthRoutes = require("./routes/healthRoutes");
 
 const app = express();
 
@@ -87,6 +88,7 @@ app.use("/api/tickets", ticketRoutes);
 app.use("/api/tickets", messageRoutes);
 app.use("/api/notifications", notificationRoutes);
 app.use("/api/admin/queues", queueRoutes);
+app.use("/api/health", healthRoutes);
 
 
 /**
@@ -113,14 +115,7 @@ app.use("/api/admin/queues", queueRoutes);
  */
 
 
-// Health Check
-app.get("/api/health", (req, res) => {
-    res.status(200).json({
-        success: true,
-        message: "HelpDesk Pro API is running!"
-    });
-});
-
+    
 // Centralized Error Handling Middleware
 app.use(errorMiddleware);
 

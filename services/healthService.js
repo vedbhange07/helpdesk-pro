@@ -25,20 +25,36 @@ const checkRedis = async () => {
     }
 };
 
-const getSystemHealth = async () => {
+const checkNotificationWorker = (worker) => {
+    if (!worker) {
+        return {
+            status: "not_initialized"
+        };
+    }
+
+    return {
+        status: worker.isRunning() ? "running" : "stopped"
+    };
+};
+
+const getSystemHealth = async (worker) => {
     const mongoDB = checkMongoDB();
     const redis = await checkRedis();
+    const notificationWorker = checkNotificationWorker(worker);
 
     const isHealthy =
         mongoDB.status === "connected" &&
-        redis.status === "connected";
+        redis.status === "connected" &&
+        notificationWorker.status === "running";
 
     return {
         status: isHealthy ? "healthy" : "unhealthy",
         timestamp: new Date().toISOString(),
+
         services: {
             mongodb: mongoDB,
-            redis: redis
+            redis: redis,
+            notificationWorker: notificationWorker
         }
     };
 };
