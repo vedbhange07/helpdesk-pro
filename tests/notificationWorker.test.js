@@ -207,5 +207,43 @@ describe("Notification Worker Tests", () => {
 
         expect(savedNotification).toBeNull();
     });
+        // 5. Prevent duplicate notifications during retries
+    test("Should not create duplicate notifications when the same job is processed again", async () => {
+        const emit = jest.fn();
+
+        const io = {
+            to: jest.fn().mockReturnValue({ emit })
+        };
+
+        createNotificationWorker(io);
+
+        const worker = mockWorkerInstances[0];
+
+        const job = {
+            id: "job-204",
+            data: {
+                recipient: recipientId.toString(),
+                sender: null,
+                ticket: null,
+                type: "ticket_assigned",
+                message: "Your ticket has been assigned"
+            }
+        };
+
+        // First processing
+        await worker.processor(job);
+
+        // Second processing (simulating retry)
+        await worker.processor(job);
+
+        const notifications = await Notification.find({
+            jobId: "job-204"
+        });
+
+        expect(notifications).toHaveLength(1);
+
+        // Notification should be emitted only once
+        expect(emit).toHaveBeenCalledTimes(1);
+    });
 
 });

@@ -1,4 +1,5 @@
 const { Queue } = require("bullmq");
+const logger = require("../utils/logger");
 
 const notificationQueue = new Queue("notificationQueue", {
     connection: {
@@ -20,7 +21,10 @@ const notificationQueue = new Queue("notificationQueue", {
 });
 
 notificationQueue.on("error", (error) => {
-    console.error("Notification queue error:", error.message);
+    logger.error("Notification queue error", {
+        message: error.message,
+        stack: error.stack
+    });
 });
 
 module.exports = notificationQueue;

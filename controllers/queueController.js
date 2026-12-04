@@ -1,4 +1,5 @@
 const notificationQueue = require("../queues/notificationQueue");
+const logger = require("../utils/logger");
 
 // 1. QUEUE STATISTICS
 const getQueueStats = async (req, res) => {
@@ -21,7 +22,10 @@ const getQueueStats = async (req, res) => {
             stats: counts
         });
     } catch (error) {
-        console.error("Queue stats error:", error.message);
+        logger.error("Queue stats error", {
+        message: error.message,
+        stack: error.stack
+    });
 
         return res.status(500).json({
             success: false,
@@ -96,8 +100,10 @@ const getQueueJobs = async (req, res) => {
             jobs: jobData
         });
     } catch (error) {
-        console.error("Queue jobs error:", error.message);
-
+        logger.error("Queue jobs error", {
+            message: error.message,
+            stack: error.stack
+        });
         return res.status(500).json({
             success: false,
             message: "Failed to retrieve queue jobs"
@@ -138,7 +144,10 @@ const getJobDetails = async (req, res) => {
             }
         });
     } catch (error) {
-        console.error("Job details error:", error.message);
+        logger.error("Job details error", {
+        message: error.message,
+        stack: error.stack
+    });
 
         return res.status(500).json({
             success: false,
@@ -177,9 +186,11 @@ const retryFailedJob = async (req, res) => {
             jobId: job.id
         });
     } catch (error) {
-        console.error("Retry job error:", error.message);
-
-        return res.status(500).json({
+       logger.error("Retry job error", {
+        message: error.message,
+        stack: error.stack
+    });
+            return res.status(500).json({
             success: false,
             message: "Failed to retry job"
         });
@@ -216,7 +227,10 @@ const removeJob = async (req, res) => {
             jobId: req.params.jobId
         });
     } catch (error) {
-        console.error("Remove job error:", error.message);
+        logger.error("Remove job error", {
+        message: error.message,
+        stack: error.stack
+    });
 
         return res.status(500).json({
             success: false,

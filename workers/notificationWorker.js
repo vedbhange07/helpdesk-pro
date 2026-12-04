@@ -1,6 +1,7 @@
 const { Worker } = require("bullmq");
 
 const Notification = require("../models/Notification");
+const logger = require("../utils/logger");
 
 const createNotificationWorker = (io) => {
 
@@ -8,9 +9,11 @@ const createNotificationWorker = (io) => {
         "notificationQueue",
 
         async (job) => {
-            console.log("Processing notification job:", job.id);
-
-            const {
+            logger.info("Processing notification job", {
+            jobId: job.id,
+            attemptsMade: job.attemptsMade
+        });
+                    const {
                 recipient,
                 sender,
                 ticket,
@@ -19,27 +22,39 @@ const createNotificationWorker = (io) => {
             } = job.data;
 
             // Save notification in MongoDB
-            const notification = await Notification.create({
+            // Prevent duplicate notification records during retries
+            let notification = await Notification.findOne({
+            jobId: job.id
+        });
+
+        const isNewNotification = !notification;
+
+        if (isNewNotification) {
+            notification = await Notification.create({
+                jobId: job.id,
                 recipient,
                 sender,
                 ticket,
                 type,
                 message
             });
+        }
 
             // Populate sender details
             await notification.populate("sender", "name email");
 
             // Send real-time notification
-            io.to(`user:${recipient}`).emit(
-                "new_notification",
-                notification
-            );
-
-            console.log(
-                "Notification processed successfully:",
-                notification._id
-            );
+            // Send real-time notification only when newly created
+            if (isNewNotification) {
+                io.to(`user:${recipient}`).emit(
+                    "new_notification",
+                    notification
+                );
+            }
+                        logger.info("Notification processed successfully", {
+            jobId: job.id,
+            notificationId: notification._id.toString()
+        });
 
             return {
                 success: true,
@@ -58,21 +73,29 @@ const createNotificationWorker = (io) => {
     );
 
     worker.on("completed", (job) => {
-        console.log(`Job ${job.id} completed successfully`);
+    logger.info("Notification job completed", {
+        jobId: job.id
+    });
     });
 
     worker.on("failed", (job, error) => {
-        console.error(
-            `Job ${job?.id} failed:`,
-            error.message
-        );
+        logger.error("Notification job failed", {
+            jobId: job?.id,
+            attemptsMade: job?.attemptsMade,
+            maxAttempts: job?.opts?.attempts,
+            message: error.message,
+            stack: error.stack
+        });
     });
 
     worker.on("error", (error) => {
-        console.error("Notification worker error:", error.message);
+        logger.error("Notification worker error", {
+            message: error.message,
+            stack: error.stack
+        });
     });
 
-    console.log("Notification worker started!");
+    logger.info("Notification worker started!");
 
     return worker;
 };

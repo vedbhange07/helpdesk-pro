@@ -2,11 +2,8 @@ const mongoose = require("mongoose");
 
 const notificationSchema = new mongoose.Schema(
     {
-            jobId: {
-        type: String,
-        required: true,
-        unique: true,
-        index: true
+                jobId: {
+        type: String
     },
         recipient: {
             type: mongoose.Schema.Types.ObjectId,
@@ -59,6 +56,15 @@ notificationSchema.index({
     isRead: 1,
     createdAt: -1
 });
+notificationSchema.index(
+    { jobId: 1 },
+    {
+        unique: true,
+        partialFilterExpression: {
+            jobId: { $type: "string" }
+        }
+    }
+);
 
 const Notification = mongoose.model(
     "Notification",

@@ -34,16 +34,22 @@ describe("Notification Service Tests", () => {
         });
 
         expect(mockAdd).toHaveBeenCalledWith(
-            "create-notification",
-            {
-                recipient: "recipient123",
-                sender: "sender123",
-                ticket: "ticket123",
-                type: "ticket_assigned",
-                message: "Your ticket has been assigned"
-            }
-        );
-
+    "create-notification",
+    {
+        recipient: "recipient123",
+        sender: "sender123",
+        ticket: "ticket123",
+        type: "ticket_assigned",
+        message: "Your ticket has been assigned"
+    },
+    {
+        attempts: 5,
+        backoff: {
+            type: "exponential",
+            delay: 2000
+        }
+    }
+);
         expect(result).toBe(fakeJob);
     });
 
@@ -58,15 +64,22 @@ describe("Notification Service Tests", () => {
         });
 
         expect(mockAdd).toHaveBeenCalledWith(
-            "create-notification",
-            {
-                recipient: "recipient123",
-                sender: null,
-                ticket: null,
-                type: "status_changed",
-                message: "Your ticket status changed"
-            }
-        );
+    "create-notification",
+    {
+        recipient: "recipient123",
+        sender: null,
+        ticket: null,
+        type: "status_changed",
+        message: "Your ticket status changed"
+    },
+    {
+        attempts: 5,
+        backoff: {
+            type: "exponential",
+            delay: 2000
+        }
+    }
+);
     });
 
     // 3. Propagate queue failure
