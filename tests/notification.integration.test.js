@@ -283,7 +283,57 @@ describe("Notification End-to-End Integration Tests", () => {
         expect(response.body.success).toBe(true);
         expect(response.body.count).toBe(1);
         expect(response.body.notifications[0].message)
-            .toBe("Your ticket status has changed");
+        .toBe("Your ticket status has changed");
+    });
+        // 5. Prevent duplicate delivery during job retries
+    test("Should not deliver duplicate notifications when the same job is processed twice", async () => {
+        const address = httpServer.address();
+
+        client = socketClient(
+            `http://127.0.0.1:${address.port}`,
+            {
+                auth: {
+                    token: recipientToken
+                },
+                transports: ["websocket"],
+                reconnection: false
+            }
+        );
+
+        await new Promise((resolve, reject) => {
+            client.once("connect", resolve);
+            client.once("connect_error", reject);
+        });
+
+        const receivedNotifications = [];
+
+        client.on("new_notification", notification => {
+            receivedNotifications.push(notification);
+        });
+
+        const job = {
+            id: "integration-job-303",
+            data: {
+                recipient: recipient._id.toString(),
+                sender: null,
+                ticket: null,
+                type: "ticket_assigned",
+                message: "Duplicate prevention test"
+            }
+        };
+
+        await worker.processor(job);
+        await worker.processor(job);
+
+        // Allow Socket.IO events to be delivered.
+        await new Promise(resolve => setTimeout(resolve, 300));
+
+        const savedNotifications = await Notification.find({
+            jobId: "integration-job-303"
+        });
+
+        expect(savedNotifications).toHaveLength(1);
+        expect(receivedNotifications).toHaveLength(1);
     });
 
 });
