@@ -23,21 +23,32 @@ const app = express();
 // Security Middleware
 app.use(helmet());
 
-const allowedOrigins = [
-    process.env.CLIENT_URL
-];
+const allowedOrigins = process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(",").map(origin => origin.trim())
+    : [];
 
 app.use(cors({
     origin: (origin, callback) => {
-        // Allow requests without an Origin header (Postman, server-to-server)
-        if (!origin || allowedOrigins.includes(origin)) {
+        // Allow requests without an Origin header
+        if (!origin) {
+            return callback(null, true);
+        }
+
+        if (allowedOrigins.includes(origin)) {
             return callback(null, true);
         }
 
         return callback(new Error("Not allowed by CORS"));
     },
+
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"]
+
+    allowedHeaders: [
+        "Content-Type",
+        "Authorization"
+    ],
+
+    credentials: true
 }));
 
 app.use(express.json({
@@ -115,7 +126,7 @@ app.use("/api/health", healthRoutes);
  */
 
 
-    
+
 // Centralized Error Handling Middleware
 app.use(errorMiddleware);
 

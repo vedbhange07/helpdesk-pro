@@ -1,14 +1,18 @@
 const winston = require("winston");
 const path = require("path");
 
+const isProduction = process.env.NODE_ENV === "production";
+
 const logger = winston.createLogger({
-    level: process.env.NODE_ENV === "production" ? "info" : "debug",
+    level: isProduction ? "info" : "debug",
 
     format: winston.format.combine(
         winston.format.timestamp({
             format: "YYYY-MM-DD HH:mm:ss"
         }),
+
         winston.format.errors({ stack: true }),
+
         winston.format.json()
     ),
 
@@ -23,7 +27,9 @@ const logger = winston.createLogger({
         new winston.transports.File({
             filename: path.join("logs", "combined.log")
         })
-    ]
+    ],
+
+    exitOnError: false
 });
 
 module.exports = logger;

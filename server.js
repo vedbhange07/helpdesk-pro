@@ -1,9 +1,11 @@
 const dotenv = require("dotenv");
+dotenv.config();
+
+require("./config/env");
 const http = require("http");
 const { Server } = require("socket.io");
 const mongoose = require("mongoose");
 const redisConnection = require("./config/redis");
-dotenv.config();
 
 const connectDB = require("./config/db");
 const app = require("./app");
@@ -101,20 +103,29 @@ const startServer = async () => {
 
         const PORT = process.env.PORT || 5000;
 
-        server.listen(PORT, () => {
-            logger.info(`Server running on port ${PORT}`);
-            logger.info("Socket.IO server is ready!");
-        });
+        await new Promise((resolve, reject) => {
+            server.once("error", reject);
 
+            server.listen(PORT, () => {
+                server.removeListener("error", reject);
+
+                logger.info(`Server running on port ${PORT}`);
+                logger.info("Socket.IO server is ready!");
+
+                resolve();
+            });
+        });
     } catch (error) {
         logger.error("Server startup failed", {
             message: error.message,
             stack: error.stack
         });
 
-        process.exit(1);
+        await shutdown("STARTUP_FAILURE");
+
+        process.exitCode = 1;
     }
-};
+}
 
 // Handle graceful shutdown signals
 process.once("SIGINT", () => shutdown("SIGINT"));
