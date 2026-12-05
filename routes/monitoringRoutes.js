@@ -6,7 +6,8 @@ const authorizeRoles = require("../middleware/roleMiddleware");
 const {
     getMonitoringStats,
     getEndpointAnalytics,
-    getPerformanceReport
+    getPerformanceReport,
+    getDashboardSummary
 } = require("../controllers/monitoringController");
 const router = express.Router();
 
@@ -77,5 +78,26 @@ router.get("/endpoints", getEndpointAnalytics);
  */
 // Get API performance report
 router.get("/performance", getPerformanceReport);
+
+/**
+ * @swagger
+ * /api/monitoring/dashboard:
+ *   get:
+ *     summary: Get API analytics dashboard summary
+ *     tags: [API Monitoring]
+ *     security:
+ *       - BearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Dashboard summary retrieved successfully
+ *       401:
+ *         description: Unauthorized
+ *       403:
+ *         description: Admin access required
+ *       500:
+ *         description: Unable to retrieve dashboard summary
+ */
+// Get API dashboard summary
+router.get("/dashboard", getDashboardSummary);
 
 module.exports = router;

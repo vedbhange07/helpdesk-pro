@@ -118,6 +118,38 @@ const getDashboardSummary = () => {
     const globalMetrics = getMetrics();
     const errorAnalysis = getErrorRateAnalysis();
     const endpoints = getEndpointMetrics();
+    const performanceReport = getPerformanceReport();
+        // Generate performance insights
+    const insights = [];
+
+    if (globalMetrics.totalRequests === 0) {
+        insights.push("No API traffic recorded yet.");
+    } else {
+        if (errorAnalysis.overallErrorRate > 5) {
+            insights.push("API error rate is above 5%. Investigate failing requests.");
+        } else {
+            insights.push("API error rate is within the acceptable threshold.");
+        }
+
+        if (globalMetrics.averageResponseTime > 1000) {
+            insights.push("Average response time is high. Optimize slow API operations.");
+        } else {
+            insights.push("Average API response time is within 1000 ms.");
+        }
+
+        if (globalMetrics.slowRequests > 0) {
+            insights.push("Some API requests are taking 1000 ms or longer.");
+        } else {
+            insights.push("No slow API requests detected.");
+        }
+    }
+        // Determine overall API health
+    const healthStatus =
+        errorAnalysis.overallErrorRate > 5 ||
+        globalMetrics.averageResponseTime > 1000 ||
+        globalMetrics.slowRequests > 0
+            ? "Warning"
+            : "Healthy";
 
     return {
         overview: {
@@ -127,7 +159,10 @@ const getDashboardSummary = () => {
             averageResponseTime: globalMetrics.averageResponseTime,
             slowRequests: globalMetrics.slowRequests
         },
+        healthStatus,
+        insights,
         errorAnalysis,
+        performanceReport,
         totalEndpoints: endpoints.length,
         generatedAt: new Date().toISOString()
     };
@@ -153,10 +188,12 @@ const getPerformanceReport = () => {
     };
 };
 
+
 module.exports = {
     recordRequest,
     getMetrics,
     getEndpointMetrics,
     getPerformanceReport,
-    getErrorRateAnalysis
+    getErrorRateAnalysis,
+    getDashboardSummary
 };

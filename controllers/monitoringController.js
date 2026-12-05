@@ -55,9 +55,27 @@ const getPerformanceReport = (req, res) => {
         });
     }
 };
+// Get API Dashboard Summary
+const getDashboardSummary = (req, res) => {
+    try {
+        const summary = monitoringService.getDashboardSummary();
+
+        res.status(200).json({
+            success: true,
+            message: "API dashboard summary retrieved successfully",
+            data: summary
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Unable to retrieve API dashboard summary"
+        });
+    }
+};
 
 module.exports = {
     getMonitoringStats,
     getEndpointAnalytics,
-    getPerformanceReport
+    getPerformanceReport,
+    getDashboardSummary
 };
