@@ -553,4 +553,19 @@ HealthResponse: {
 
 const swaggerSpec = swaggerJsdoc(options);
 
+// Generate API v1 documentation from existing API paths
+const versionedPaths = {};
+
+for (const [path, methods] of Object.entries(swaggerSpec.paths)) {
+    if (path.startsWith("/api/")) {
+        versionedPaths[path.replace("/api/", "/api/v1/")] = methods;
+    }
+}
+
+// Add versioned endpoints while preserving legacy endpoints
+swaggerSpec.paths = {
+    ...swaggerSpec.paths,
+    ...versionedPaths
+};
+
 module.exports = swaggerSpec;

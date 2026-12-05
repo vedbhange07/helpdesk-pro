@@ -8,15 +8,11 @@ const mongoSanitize = require("express-mongo-sanitize");
 const swaggerUi = require("swagger-ui-express");
 const swaggerSpec = require("./config/swagger");
 
-const authRoutes = require("./routes/authRoutes");
-const roleRoutes = require("./routes/roleRoutes");
-const ticketRoutes = require("./routes/ticketRoutes");
-const messageRoutes = require("./routes/messageRoutes");
-const notificationRoutes = require("./routes/notificationRoutes");
-const queueRoutes = require("./routes/queueRoutes");
+
+
 const apiLimiter = require("./middleware/apiLimiter");
 const errorMiddleware = require("./middleware/errorMiddleware");
-const healthRoutes = require("./routes/healthRoutes");
+const v1Routes = require("./routes/v1");
 
 const app = express();
 
@@ -92,15 +88,11 @@ app.use(
     swaggerUi.setup(swaggerSpec)
 );
 
-// API Routes
-app.use("/api/auth", authRoutes);
-app.use("/api/roles", roleRoutes);
-app.use("/api/tickets", ticketRoutes);
-app.use("/api/tickets", messageRoutes);
-app.use("/api/notifications", notificationRoutes);
-app.use("/api/admin/queues", queueRoutes);
-app.use("/api/health", healthRoutes);
+//API Version 1 Routes
+app.use("/api/v1", v1Routes);
 
+// Legacy API Routes (Backward Compatibility)
+app.use("/api", v1Routes);
 
 /**
  * @swagger
@@ -122,7 +114,7 @@ app.use("/api/health", healthRoutes);
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/HealthResponse'
- */
+ */ 
 
 
 // Centralized Error Handling Middleware
