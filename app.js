@@ -87,7 +87,7 @@ app.use("/api/v1", (req, res, next) => {
 });
 
 app.use("/api", (req, res, next) => {
-    // Do not overwrite the V1 API version header
+    // Do not modify V1 API responses
     if (
         req.originalUrl === "/api/v1" ||
         req.originalUrl.startsWith("/api/v1/")
@@ -95,7 +95,17 @@ app.use("/api", (req, res, next) => {
         return next();
     }
 
+    // Legacy API version information
     res.setHeader("X-API-Version", "legacy");
+
+    // Deprecation information
+    res.setHeader("Deprecation", "true");
+    res.setHeader("Sunset", "Sat, 31 Dec 2027 23:59:59 GMT");
+    res.setHeader(
+        "Link",
+        '</api/v1>; rel="successor-version"'
+    );
+
     next();
 });
 // Swagger API Documentation
