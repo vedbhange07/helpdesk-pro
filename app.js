@@ -80,7 +80,24 @@ app.use(
 );
 // General API Rate Limiting
 app.use("/api", apiLimiter);
+// API Version Metadata
+app.use("/api/v1", (req, res, next) => {
+    res.setHeader("X-API-Version", "v1");
+    next();
+});
 
+app.use("/api", (req, res, next) => {
+    // Do not overwrite the V1 API version header
+    if (
+        req.originalUrl === "/api/v1" ||
+        req.originalUrl.startsWith("/api/v1/")
+    ) {
+        return next();
+    }
+
+    res.setHeader("X-API-Version", "legacy");
+    next();
+});
 // Swagger API Documentation
 app.use(
     "/api-docs",
