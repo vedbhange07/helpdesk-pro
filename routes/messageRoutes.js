@@ -68,8 +68,12 @@ const validateRequest = (req, res, next) => {
  *                 type: string
  *                 example: Hello, I need help with my ticket.
  *     responses:
- *       201:
+  *       201:
  *         description: Message sent successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/MessageResponse'
  *       400:
  *         description: Validation error
  *       401:
@@ -101,8 +105,12 @@ const validateRequest = (req, res, next) => {
  *           type: string
  *         description: MongoDB ticket ID
  *     responses:
- *       200:
+  *       200:
  *         description: Conversation retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/MessageListResponse'
  *       400:
  *         description: Invalid ticket ID
  *       401:

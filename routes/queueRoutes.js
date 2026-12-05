@@ -33,8 +33,12 @@ router.use(authorizeRoles("admin"));
  *     security:
  *       - BearerAuth: []
  *     responses:
- *       200:
+  *       200:
  *         description: Queue statistics retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/QueueStatsResponse'
  *       401:
  *         description: Unauthorized
  *       403:
@@ -75,8 +79,12 @@ router.use(authorizeRoles("admin"));
  *           maximum: 50
  *         description: Number of jobs per page (maximum 50)
  *     responses:
- *       200:
+  *       200:
  *         description: Queue jobs retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/QueueJobsResponse'
  *       400:
  *         description: Invalid job state
  *       401:
@@ -103,8 +111,12 @@ router.use(authorizeRoles("admin"));
  *           type: string
  *         description: BullMQ job ID
  *     responses:
- *       200:
+  *       200:
  *         description: Job details retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/QueueJobDetailsResponse'
  *       401:
  *         description: Unauthorized
  *       403:
@@ -131,8 +143,12 @@ router.use(authorizeRoles("admin"));
  *           type: string
  *         description: BullMQ job ID
  *     responses:
- *       200:
+  *       200:
  *         description: Failed job queued for retry
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/QueueActionResponse'
  *       400:
  *         description: Job is not in failed state
  *       401:
@@ -161,8 +177,12 @@ router.use(authorizeRoles("admin"));
  *           type: string
  *         description: BullMQ job ID
  *     responses:
- *       200:
+  *       200:
  *         description: Job removed successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/QueueActionResponse'
  *       400:
  *         description: Job cannot be removed in its current state
  *       401:

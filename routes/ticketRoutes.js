@@ -68,15 +68,21 @@ const validateRequest = (req, res, next) => {
  *                 type: string
  *                 enum: [low, medium, high, urgent]
  *                 default: medium
- *     responses:
+  *     responses:
  *       201:
  *         description: Ticket created successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/TicketResponse'
  *       400:
  *         description: Validation error
  *       401:
  *         description: Unauthorized
  *       403:
  *         description: Customer role required
+ *       500:
+ *         description: Internal server error
  */
 
 /**
@@ -89,8 +95,12 @@ const validateRequest = (req, res, next) => {
  *       - BearerAuth: []
  *     description: Customer-only endpoint.
  *     responses:
- *       200:
+  *       200:
  *         description: Customer tickets retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/TicketListResponse'
  *       401:
  *         description: Unauthorized
  *       403:
@@ -126,8 +136,12 @@ const validateRequest = (req, res, next) => {
  *                 type: string
  *                 example: 65f123456789abcdef123456
  *     responses:
- *       200:
+  *       200:
  *         description: Ticket assigned successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/TicketResponse'
  *       400:
  *         description: Invalid agent or validation error
  *       401:
@@ -136,6 +150,10 @@ const validateRequest = (req, res, next) => {
  *         description: Admin role required
  *       404:
  *         description: Ticket not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 
 /**
@@ -148,8 +166,12 @@ const validateRequest = (req, res, next) => {
  *       - BearerAuth: []
  *     description: Agent-only endpoint.
  *     responses:
- *       200:
+  *       200:
  *         description: Assigned tickets retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/TicketListResponse'
  *       401:
  *         description: Unauthorized
  *       403:
@@ -173,14 +195,28 @@ const validateRequest = (req, res, next) => {
  *           type: string
  *         description: MongoDB ticket ID
  *     responses:
- *       200:
+  *       200:
  *         description: Ticket retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 success:
+ *                   type: boolean
+ *                   example: true
+ *                 ticket:
+ *                   $ref: '#/components/schemas/Ticket'
  *       401:
  *         description: Unauthorized
  *       403:
  *         description: Access denied
- *       404:
+  *       404:
  *         description: Ticket not found
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 
 /**
@@ -213,8 +249,12 @@ const validateRequest = (req, res, next) => {
  *                 enum: [in-progress, resolved]
  *                 example: in-progress
  *     responses:
- *       200:
+  *       200:
  *         description: Ticket status updated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/TicketResponse'
  *       400:
  *         description: Invalid status
  *       401:
@@ -223,8 +263,16 @@ const validateRequest = (req, res, next) => {
  *         description: Agent role required
  *       404:
  *         description: Ticket not found or not assigned to this agent
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  *       409:
  *         description: Ticket has already been completed
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  */
 
 

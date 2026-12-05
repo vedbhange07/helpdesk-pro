@@ -106,25 +106,23 @@ app.use("/api/health", healthRoutes);
  * @swagger
  * /api/health:
  *   get:
- *     summary: Check API server health
+ *     summary: Check system health
  *     tags: [System]
- *     description: Checks whether the HelpDesk Pro API server is running.
+ *     description: Checks MongoDB, Redis, and notification worker availability.
  *     responses:
  *       200:
- *         description: API server is running successfully
+ *         description: All system services are healthy
  *         content:
  *           application/json:
  *             schema:
- *               type: object
- *               properties:
- *                 success:
- *                   type: boolean
- *                   example: true
- *                 message:
- *                   type: string
- *                   example: HelpDesk Pro API is running!
+ *               $ref: '#/components/schemas/HealthResponse'
+ *       503:
+ *         description: One or more system services are unhealthy
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/HealthResponse'
  */
-
 
 
 // Centralized Error Handling Middleware

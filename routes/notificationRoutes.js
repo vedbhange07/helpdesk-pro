@@ -46,6 +46,10 @@ const validateRequest = (req, res, next) => {
  *     responses:
  *       200:
  *         description: Notifications retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/NotificationListResponse'
  *       401:
  *         description: Unauthorized
  *       500:
@@ -61,8 +65,12 @@ const validateRequest = (req, res, next) => {
  *     security:
  *       - BearerAuth: []
  *     responses:
- *       200:
+  *       200:
  *         description: All notifications marked as read
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/MarkAllNotificationsResponse'
  *       401:
  *         description: Unauthorized
  *       500:
@@ -87,6 +95,10 @@ const validateRequest = (req, res, next) => {
  *     responses:
  *       200:
  *         description: Notification marked as read
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/NotificationResponse'
  *       400:
  *         description: Invalid notification ID
  *       401:
@@ -96,7 +108,6 @@ const validateRequest = (req, res, next) => {
  *       500:
  *         description: Internal server error
  */
-
 // GET MY NOTIFICATIONS
 router.get("/", protect, getMyNotifications);
 

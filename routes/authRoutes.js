@@ -54,15 +54,19 @@ const validateRequest = (req, res, next) => {
  *               password:
  *                 type: string
  *                 example: Password123
- *     responses:
+  *     responses:
  *       201:
  *         description: Registration successful
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/AuthResponse'
  *       400:
  *         description: Validation error
  *       409:
  *         description: Email already registered
  *       500:
- *         description: Internal server error
+ *     description: Internal server error
  */
 // Register API
 router.post(
@@ -110,9 +114,13 @@ router.post(
  *               password:
  *                 type: string
  *                 example: Password123
- *     responses:
+  *     responses:
  *       200:
  *         description: Login successful
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/AuthResponse'
  *       401:
  *         description: Invalid email or password
  *       403:
@@ -120,7 +128,6 @@ router.post(
  *       400:
  *         description: Validation error
  */
-// Login API
 router.post(
     "/login",
     authLimiter,
@@ -147,9 +154,13 @@ router.post(
  *     tags: [Authentication]
  *     security:
  *       - BearerAuth: []
- *     responses:
+  *     responses:
  *       200:
  *         description: User profile retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ProfileResponse'
  *       401:
  *         description: Unauthorized - Invalid or missing token
  *       500:
