@@ -18,6 +18,28 @@ const getMonitoringStats = (req, res) => {
     }
 };
 
+// Get Endpoint Analytics
+const getEndpointAnalytics = (req, res) => {
+    try {
+        const endpoints = monitoringService.getEndpointMetrics();
+
+        res.status(200).json({
+            success: true,
+            message: "Endpoint analytics retrieved successfully",
+            data: {
+                totalEndpoints: endpoints.length,
+                endpoints
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Unable to retrieve endpoint analytics"
+        });
+    }
+};
+
 module.exports = {
-    getMonitoringStats
+    getMonitoringStats,
+    getEndpointAnalytics
 };

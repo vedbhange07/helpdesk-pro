@@ -85,7 +85,14 @@ app.use((req, res, next) => {
             process.hrtime.bigint() - startTime
         ) / 1e6;
 
+        // Capture Express route pattern
+        const endpoint = req.route
+            ? `${req.baseUrl}${req.route.path}`
+            : req.originalUrl.split("?")[0];
+
         monitoringService.recordRequest(
+            req.method,
+            endpoint,
             res.statusCode,
             responseTime
         );
