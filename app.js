@@ -14,6 +14,7 @@ const swaggerSpec = require("./config/swagger");
 const apiLimiter = require("./middleware/apiLimiter");
 const errorMiddleware = require("./middleware/errorMiddleware");
 const v1Routes = require("./routes/v1");
+const monitoringService = require("./services/monitoringService");
 
 const app = express();
 // Request ID Middleware
@@ -73,8 +74,25 @@ app.use((req, res, next) => {
     next();
 });
 
-// HTTP Request Logging using Morgan + Winston
+// HTTP Request Logging + API Monitoring
 morgan.token("requestId", (req) => req.id);
+
+app.use((req, res, next) => {
+    const startTime = process.hrtime.bigint();
+
+    res.on("finish", () => {
+        const responseTime = Number(
+            process.hrtime.bigint() - startTime
+        ) / 1e6;
+
+        monitoringService.recordRequest(
+            res.statusCode,
+            responseTime
+        );
+    });
+
+    next();
+});
 
 app.use(
     morgan(":requestId :method :url :status :response-time ms", {
