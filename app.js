@@ -84,6 +84,10 @@ app.use((req, res, next) => {
         const responseTime = Number(
             process.hrtime.bigint() - startTime
         ) / 1e6;
+            // Ignore Swagger documentation requests
+    if (req.originalUrl.startsWith("/api-docs")) {
+        return;
+    }
 
         // Capture Express route pattern
         const endpoint = req.route

@@ -38,8 +38,26 @@ const getEndpointAnalytics = (req, res) => {
         });
     }
 };
+// Get API Performance Report
+const getPerformanceReport = (req, res) => {
+    try {
+        const report = monitoringService.getPerformanceReport();
+
+        res.status(200).json({
+            success: true,
+            message: "API performance report retrieved successfully",
+            data: report
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Unable to retrieve performance report"
+        });
+    }
+};
 
 module.exports = {
     getMonitoringStats,
-    getEndpointAnalytics
+    getEndpointAnalytics,
+    getPerformanceReport
 };

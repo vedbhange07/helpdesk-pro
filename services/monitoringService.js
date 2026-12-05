@@ -75,6 +75,31 @@ const getMetrics = () => {
         averageResponseTime: Number(averageResponseTime.toFixed(2))
     };
 };
+// Get API error-rate analysis
+const getErrorRateAnalysis = () => {
+    const totalRequests = metrics.totalRequests;
+
+    const totalErrors =
+        metrics.clientErrors + metrics.serverErrors;
+
+    const calculatePercentage = (value) => {
+        return totalRequests > 0
+            ? Number(((value / totalRequests) * 100).toFixed(2))
+            : 0;
+    };
+
+    return {
+        totalRequests,
+        successfulRequests: metrics.successfulRequests,
+        clientErrors: metrics.clientErrors,
+        serverErrors: metrics.serverErrors,
+        totalErrors,
+        successRate: calculatePercentage(metrics.successfulRequests),
+        clientErrorRate: calculatePercentage(metrics.clientErrors),
+        serverErrorRate: calculatePercentage(metrics.serverErrors),
+        overallErrorRate: calculatePercentage(totalErrors)
+    };
+};
 
 // Get individual endpoint statistics
 const getEndpointMetrics = () => {
@@ -88,9 +113,50 @@ const getEndpointMetrics = () => {
         )
     }));
 };
+// Get API dashboard summary
+const getDashboardSummary = () => {
+    const globalMetrics = getMetrics();
+    const errorAnalysis = getErrorRateAnalysis();
+    const endpoints = getEndpointMetrics();
+
+    return {
+        overview: {
+            totalRequests: globalMetrics.totalRequests,
+            successfulRequests: globalMetrics.successfulRequests,
+            totalErrors: errorAnalysis.totalErrors,
+            averageResponseTime: globalMetrics.averageResponseTime,
+            slowRequests: globalMetrics.slowRequests
+        },
+        errorAnalysis,
+        totalEndpoints: endpoints.length,
+        generatedAt: new Date().toISOString()
+    };
+};
+
+// Generate API performance report
+const getPerformanceReport = () => {
+    const endpoints = getEndpointMetrics();
+
+    // Most frequently accessed endpoints
+    const mostAccessedEndpoints = [...endpoints]
+        .sort((a, b) => b.totalRequests - a.totalRequests)
+        .slice(0, 5);
+
+    // Endpoints with the highest average response time
+    const slowestEndpoints = [...endpoints]
+        .sort((a, b) => b.averageResponseTime - a.averageResponseTime)
+        .slice(0, 5);
+
+    return {
+        mostAccessedEndpoints,
+        slowestEndpoints
+    };
+};
 
 module.exports = {
     recordRequest,
     getMetrics,
-    getEndpointMetrics
+    getEndpointMetrics,
+    getPerformanceReport,
+    getErrorRateAnalysis
 };
