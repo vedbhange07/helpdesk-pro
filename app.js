@@ -3,6 +3,7 @@ const cors = require("cors");
 const helmet = require("helmet");
 const morgan = require("morgan");
 const logger = require("./utils/logger");
+const requestId = require("./middleware/requestId");
 const mongoSanitize = require("express-mongo-sanitize");
 
 const swaggerUi = require("swagger-ui-express");
@@ -15,6 +16,8 @@ const errorMiddleware = require("./middleware/errorMiddleware");
 const v1Routes = require("./routes/v1");
 
 const app = express();
+// Request ID Middleware
+app.use(requestId);
 
 // Security Middleware
 app.use(helmet());
@@ -71,8 +74,10 @@ app.use((req, res, next) => {
 });
 
 // HTTP Request Logging using Morgan + Winston
+morgan.token("requestId", (req) => req.id);
+
 app.use(
-    morgan("dev", {
+    morgan(":requestId :method :url :status :response-time ms", {
         stream: {
             write: (message) => logger.info(message.trim())
         }
