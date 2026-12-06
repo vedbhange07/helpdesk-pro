@@ -1,878 +1,878 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1796540471127" clover="3.2.0">
-  <project timestamp="1796540471127" name="All files">
-    <metrics statements="746" coveredstatements="555" conditionals="262" coveredconditionals="132" methods="84" coveredmethods="57" elements="1092" coveredelements="744" complexity="0" loc="746" ncloc="746" packages="12" files="37" classes="37"/>
+<coverage generated="1796578569556" clover="3.2.0">
+  <project timestamp="1796578569556" name="All files">
+    <metrics statements="746" coveredstatements="746" conditionals="262" coveredconditionals="248" methods="84" coveredmethods="84" elements="1092" coveredelements="1078" complexity="0" loc="746" ncloc="746" packages="12" files="37" classes="37"/>
     <package name="helpdesk-pro">
-      <metrics statements="61" coveredstatements="57" conditionals="22" coveredconditionals="17" methods="9" coveredmethods="9"/>
+      <metrics statements="61" coveredstatements="61" conditionals="22" coveredconditionals="21" methods="9" coveredmethods="9"/>
       <file name="app.js" path="F:\helpdesk-pro\app.js">
-        <metrics statements="61" coveredstatements="57" conditionals="22" coveredconditionals="17" methods="9" coveredmethods="9"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
-        <line num="5" count="6" type="stmt"/>
-        <line num="6" count="6" type="stmt"/>
-        <line num="7" count="6" type="stmt"/>
-        <line num="9" count="6" type="stmt"/>
-        <line num="10" count="6" type="stmt"/>
-        <line num="14" count="6" type="stmt"/>
-        <line num="15" count="6" type="stmt"/>
-        <line num="16" count="6" type="stmt"/>
-        <line num="17" count="6" type="stmt"/>
-        <line num="19" count="6" type="stmt"/>
-        <line num="21" count="6" type="stmt"/>
-        <line num="24" count="6" type="stmt"/>
-        <line num="26" count="6" type="cond" truecount="2" falsecount="0"/>
-        <line num="27" count="5" type="stmt"/>
-        <line num="30" count="6" type="stmt"/>
-        <line num="33" count="67" type="cond" truecount="1" falsecount="1"/>
-        <line num="34" count="67" type="stmt"/>
-        <line num="37" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="38" count="0" type="stmt"/>
-        <line num="41" count="0" type="stmt"/>
-        <line num="54" count="6" type="stmt"/>
-        <line num="58" count="6" type="stmt"/>
-        <line num="59" count="67" type="cond" truecount="4" falsecount="0"/>
+        <metrics statements="61" coveredstatements="61" conditionals="22" coveredconditionals="21" methods="9" coveredmethods="9"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="2" count="11" type="stmt"/>
+        <line num="3" count="11" type="stmt"/>
+        <line num="4" count="11" type="stmt"/>
+        <line num="5" count="11" type="stmt"/>
+        <line num="6" count="11" type="stmt"/>
+        <line num="7" count="11" type="stmt"/>
+        <line num="9" count="11" type="stmt"/>
+        <line num="10" count="11" type="stmt"/>
+        <line num="14" count="11" type="stmt"/>
+        <line num="15" count="11" type="stmt"/>
+        <line num="16" count="11" type="stmt"/>
+        <line num="17" count="11" type="stmt"/>
+        <line num="19" count="11" type="stmt"/>
+        <line num="21" count="11" type="stmt"/>
+        <line num="24" count="11" type="stmt"/>
+        <line num="26" count="11" type="cond" truecount="2" falsecount="0"/>
+        <line num="27" count="10" type="stmt"/>
+        <line num="30" count="11" type="stmt"/>
+        <line num="33" count="71" type="cond" truecount="2" falsecount="0"/>
+        <line num="34" count="69" type="stmt"/>
+        <line num="37" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="38" count="1" type="stmt"/>
+        <line num="41" count="1" type="stmt"/>
+        <line num="54" count="11" type="stmt"/>
+        <line num="58" count="11" type="stmt"/>
+        <line num="59" count="70" type="cond" truecount="4" falsecount="0"/>
         <line num="60" count="30" type="stmt"/>
-        <line num="63" count="67" type="cond" truecount="3" falsecount="1"/>
-        <line num="64" count="67" type="stmt"/>
-        <line num="66" count="67" type="stmt"/>
-        <line num="74" count="67" type="stmt"/>
-        <line num="78" count="67" type="stmt"/>
-        <line num="80" count="6" type="stmt"/>
-        <line num="81" count="67" type="stmt"/>
-        <line num="83" count="67" type="stmt"/>
-        <line num="84" count="67" type="stmt"/>
-        <line num="88" count="67" type="cond" truecount="1" falsecount="1"/>
-        <line num="89" count="0" type="stmt"/>
-        <line num="93" count="67" type="cond" truecount="2" falsecount="0"/>
-        <line num="97" count="67" type="stmt"/>
-        <line num="105" count="67" type="stmt"/>
-        <line num="108" count="6" type="stmt"/>
-        <line num="111" count="67" type="stmt"/>
-        <line num="116" count="6" type="stmt"/>
-        <line num="118" count="6" type="stmt"/>
+        <line num="63" count="70" type="cond" truecount="3" falsecount="1"/>
+        <line num="64" count="70" type="stmt"/>
+        <line num="66" count="70" type="stmt"/>
+        <line num="74" count="70" type="stmt"/>
+        <line num="78" count="70" type="stmt"/>
+        <line num="80" count="11" type="stmt"/>
+        <line num="81" count="70" type="stmt"/>
+        <line num="83" count="70" type="stmt"/>
+        <line num="84" count="70" type="stmt"/>
+        <line num="88" count="70" type="cond" truecount="2" falsecount="0"/>
+        <line num="89" count="1" type="stmt"/>
+        <line num="93" count="69" type="cond" truecount="2" falsecount="0"/>
+        <line num="97" count="69" type="stmt"/>
+        <line num="105" count="70" type="stmt"/>
+        <line num="108" count="11" type="stmt"/>
+        <line num="111" count="70" type="stmt"/>
+        <line num="116" count="11" type="stmt"/>
+        <line num="118" count="11" type="stmt"/>
         <line num="119" count="15" type="stmt"/>
         <line num="120" count="15" type="stmt"/>
-        <line num="123" count="6" type="stmt"/>
-        <line num="125" count="67" type="cond" truecount="2" falsecount="0"/>
+        <line num="123" count="11" type="stmt"/>
+        <line num="125" count="69" type="cond" truecount="2" falsecount="0"/>
         <line num="129" count="15" type="stmt"/>
-        <line num="133" count="52" type="stmt"/>
-        <line num="136" count="52" type="stmt"/>
-        <line num="137" count="52" type="stmt"/>
-        <line num="138" count="52" type="stmt"/>
-        <line num="143" count="52" type="stmt"/>
-        <line num="146" count="6" type="stmt"/>
-        <line num="153" count="6" type="stmt"/>
-        <line num="156" count="6" type="stmt"/>
-        <line num="182" count="6" type="stmt"/>
-        <line num="185" count="6" type="stmt"/>
+        <line num="133" count="54" type="stmt"/>
+        <line num="136" count="54" type="stmt"/>
+        <line num="137" count="54" type="stmt"/>
+        <line num="138" count="54" type="stmt"/>
+        <line num="143" count="54" type="stmt"/>
+        <line num="146" count="11" type="stmt"/>
+        <line num="153" count="11" type="stmt"/>
+        <line num="156" count="11" type="stmt"/>
+        <line num="182" count="11" type="stmt"/>
+        <line num="185" count="11" type="stmt"/>
       </file>
     </package>
     <package name="helpdesk-pro.config">
-      <metrics statements="21" coveredstatements="18" conditionals="12" coveredconditionals="7" methods="4" coveredmethods="1"/>
+      <metrics statements="21" coveredstatements="21" conditionals="12" coveredconditionals="11" methods="4" coveredmethods="4"/>
       <file name="redis.js" path="F:\helpdesk-pro\config\redis.js">
-        <metrics statements="12" coveredstatements="9" conditionals="8" coveredconditionals="4" methods="4" coveredmethods="1"/>
-        <line num="1" count="5" type="stmt"/>
-        <line num="2" count="5" type="stmt"/>
-        <line num="4" count="5" type="stmt"/>
-        <line num="10" count="5" type="stmt"/>
-        <line num="11" count="5" type="stmt"/>
-        <line num="17" count="5" type="stmt"/>
-        <line num="18" count="0" type="stmt"/>
-        <line num="23" count="5" type="stmt"/>
-        <line num="24" count="0" type="stmt"/>
-        <line num="27" count="5" type="stmt"/>
-        <line num="28" count="0" type="stmt"/>
-        <line num="31" count="5" type="stmt"/>
+        <metrics statements="12" coveredstatements="12" conditionals="8" coveredconditionals="8" methods="4" coveredmethods="4"/>
+        <line num="1" count="17" type="stmt"/>
+        <line num="2" count="17" type="stmt"/>
+        <line num="4" count="17" type="stmt"/>
+        <line num="10" count="17" type="stmt"/>
+        <line num="11" count="11" type="stmt"/>
+        <line num="17" count="17" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="23" count="17" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="27" count="17" type="stmt"/>
+        <line num="28" count="1" type="stmt"/>
+        <line num="31" count="17" type="stmt"/>
       </file>
       <file name="swagger.js" path="F:\helpdesk-pro\config\swagger.js">
         <metrics statements="9" coveredstatements="9" conditionals="4" coveredconditionals="3" methods="0" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="554" count="6" type="stmt"/>
-        <line num="557" count="6" type="stmt"/>
-        <line num="559" count="6" type="stmt"/>
-        <line num="560" count="138" type="cond" truecount="1" falsecount="1"/>
-        <line num="561" count="138" type="stmt"/>
-        <line num="566" count="6" type="stmt"/>
-        <line num="571" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="3" count="11" type="stmt"/>
+        <line num="554" count="11" type="stmt"/>
+        <line num="557" count="11" type="stmt"/>
+        <line num="559" count="11" type="stmt"/>
+        <line num="560" count="253" type="cond" truecount="1" falsecount="1"/>
+        <line num="561" count="253" type="stmt"/>
+        <line num="566" count="11" type="stmt"/>
+        <line num="571" count="11" type="stmt"/>
       </file>
     </package>
     <package name="helpdesk-pro.controllers">
-      <metrics statements="290" coveredstatements="161" conditionals="101" coveredconditionals="30" methods="26" coveredmethods="17"/>
+      <metrics statements="290" coveredstatements="290" conditionals="101" coveredconditionals="95" methods="26" coveredmethods="26"/>
       <file name="authController.js" path="F:\helpdesk-pro\controllers\authController.js">
-        <metrics statements="39" coveredstatements="30" conditionals="10" coveredconditionals="7" methods="3" coveredmethods="3"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="6" count="6" type="stmt"/>
-        <line num="7" count="7" type="stmt"/>
-        <line num="8" count="7" type="stmt"/>
-        <line num="11" count="7" type="stmt"/>
-        <line num="13" count="7" type="cond" truecount="2" falsecount="0"/>
-        <line num="14" count="1" type="stmt"/>
-        <line num="21" count="6" type="stmt"/>
-        <line num="24" count="6" type="stmt"/>
-        <line num="32" count="6" type="stmt"/>
-        <line num="34" count="6" type="stmt"/>
-        <line num="47" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="48" count="0" type="stmt"/>
-        <line num="54" count="0" type="stmt"/>
-        <line num="56" count="0" type="stmt"/>
-        <line num="65" count="6" type="stmt"/>
-        <line num="66" count="3" type="stmt"/>
-        <line num="67" count="3" type="stmt"/>
-        <line num="70" count="3" type="stmt"/>
-        <line num="72" count="3" type="cond" truecount="2" falsecount="0"/>
+        <metrics statements="39" coveredstatements="39" conditionals="10" coveredconditionals="10" methods="3" coveredmethods="3"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="2" count="12" type="stmt"/>
+        <line num="3" count="12" type="stmt"/>
+        <line num="6" count="12" type="stmt"/>
+        <line num="7" count="11" type="stmt"/>
+        <line num="8" count="11" type="stmt"/>
+        <line num="11" count="11" type="stmt"/>
+        <line num="13" count="10" type="cond" truecount="2" falsecount="0"/>
+        <line num="14" count="2" type="stmt"/>
+        <line num="21" count="8" type="stmt"/>
+        <line num="24" count="8" type="stmt"/>
+        <line num="32" count="7" type="stmt"/>
+        <line num="34" count="7" type="stmt"/>
+        <line num="47" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="48" count="1" type="stmt"/>
+        <line num="54" count="1" type="stmt"/>
+        <line num="56" count="1" type="stmt"/>
+        <line num="65" count="12" type="stmt"/>
+        <line num="66" count="7" type="stmt"/>
+        <line num="67" count="7" type="stmt"/>
+        <line num="70" count="7" type="stmt"/>
+        <line num="72" count="6" type="cond" truecount="2" falsecount="0"/>
         <line num="73" count="1" type="stmt"/>
-        <line num="80" count="2" type="cond" truecount="1" falsecount="1"/>
-        <line num="81" count="0" type="stmt"/>
-        <line num="88" count="2" type="stmt"/>
-        <line num="93" count="2" type="cond" truecount="2" falsecount="0"/>
-        <line num="94" count="1" type="stmt"/>
-        <line num="101" count="1" type="stmt"/>
-        <line num="103" count="1" type="stmt"/>
-        <line num="116" count="0" type="stmt"/>
-        <line num="118" count="0" type="stmt"/>
-        <line num="124" count="6" type="stmt"/>
-        <line num="125" count="1" type="stmt"/>
-        <line num="126" count="1" type="stmt"/>
-        <line num="128" count="1" type="stmt"/>
-        <line num="139" count="0" type="stmt"/>
-        <line num="141" count="0" type="stmt"/>
-        <line num="148" count="6" type="stmt"/>
+        <line num="80" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="81" count="1" type="stmt"/>
+        <line num="88" count="4" type="stmt"/>
+        <line num="93" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="94" count="2" type="stmt"/>
+        <line num="101" count="2" type="stmt"/>
+        <line num="103" count="2" type="stmt"/>
+        <line num="116" count="1" type="stmt"/>
+        <line num="118" count="1" type="stmt"/>
+        <line num="124" count="12" type="stmt"/>
+        <line num="125" count="3" type="stmt"/>
+        <line num="126" count="3" type="stmt"/>
+        <line num="128" count="2" type="stmt"/>
+        <line num="139" count="1" type="stmt"/>
+        <line num="141" count="1" type="stmt"/>
+        <line num="148" count="12" type="stmt"/>
       </file>
       <file name="healthController.js" path="F:\helpdesk-pro\controllers\healthController.js">
-        <metrics statements="11" coveredstatements="9" conditionals="2" coveredconditionals="1" methods="1" coveredmethods="1"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
-        <line num="5" count="1" type="stmt"/>
-        <line num="6" count="1" type="stmt"/>
-        <line num="8" count="1" type="stmt"/>
-        <line num="10" count="1" type="cond" truecount="1" falsecount="1"/>
-        <line num="12" count="1" type="stmt"/>
-        <line num="19" count="0" type="stmt"/>
-        <line num="24" count="0" type="stmt"/>
-        <line num="28" count="6" type="stmt"/>
+        <metrics statements="11" coveredstatements="11" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="2" count="12" type="stmt"/>
+        <line num="4" count="12" type="stmt"/>
+        <line num="5" count="6" type="stmt"/>
+        <line num="6" count="6" type="stmt"/>
+        <line num="8" count="6" type="stmt"/>
+        <line num="10" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="12" count="5" type="stmt"/>
+        <line num="19" count="1" type="stmt"/>
+        <line num="24" count="1" type="stmt"/>
+        <line num="28" count="12" type="stmt"/>
       </file>
       <file name="messageController.js" path="F:\helpdesk-pro\controllers\messageController.js">
-        <metrics statements="49" coveredstatements="7" conditionals="29" coveredconditionals="0" methods="3" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="6" count="6" type="stmt"/>
-        <line num="9" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="10" count="0" type="stmt"/>
-        <line num="14" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="18" count="0" type="stmt"/>
-        <line num="22" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="27" count="0" type="stmt"/>
-        <line num="30" count="0" type="stmt"/>
-        <line num="35" count="6" type="stmt"/>
-        <line num="36" count="0" type="stmt"/>
-        <line num="37" count="0" type="stmt"/>
-        <line num="38" count="0" type="stmt"/>
-        <line num="40" count="0" type="stmt"/>
-        <line num="42" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="43" count="0" type="stmt"/>
-        <line num="49" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="50" count="0" type="stmt"/>
-        <line num="56" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="57" count="0" type="stmt"/>
-        <line num="63" count="0" type="stmt"/>
-        <line num="69" count="0" type="stmt"/>
-        <line num="71" count="0" type="stmt"/>
-        <line num="73" count="0" type="stmt"/>
-        <line num="79" count="0" type="stmt"/>
-        <line num="81" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="82" count="0" type="stmt"/>
-        <line num="83" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="84" count="0" type="stmt"/>
-        <line num="87" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="91" count="0" type="stmt"/>
-        <line num="102" count="0" type="stmt"/>
-        <line num="109" count="0" type="stmt"/>
-        <line num="111" count="0" type="stmt"/>
-        <line num="120" count="6" type="stmt"/>
-        <line num="121" count="0" type="stmt"/>
-        <line num="122" count="0" type="stmt"/>
-        <line num="124" count="0" type="stmt"/>
-        <line num="126" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="127" count="0" type="stmt"/>
-        <line num="133" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="134" count="0" type="stmt"/>
-        <line num="140" count="0" type="stmt"/>
-        <line num="146" count="0" type="stmt"/>
-        <line num="153" count="0" type="stmt"/>
-        <line num="155" count="0" type="stmt"/>
-        <line num="163" count="6" type="stmt"/>
+        <metrics statements="49" coveredstatements="49" conditionals="29" coveredconditionals="29" methods="3" coveredmethods="3"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="2" count="12" type="stmt"/>
+        <line num="3" count="12" type="stmt"/>
+        <line num="6" count="12" type="stmt"/>
+        <line num="9" count="11" type="cond" truecount="2" falsecount="0"/>
+        <line num="10" count="1" type="stmt"/>
+        <line num="14" count="10" type="cond" truecount="2" falsecount="0"/>
+        <line num="18" count="6" type="stmt"/>
+        <line num="22" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="27" count="2" type="stmt"/>
+        <line num="30" count="2" type="stmt"/>
+        <line num="35" count="12" type="stmt"/>
+        <line num="36" count="10" type="stmt"/>
+        <line num="37" count="10" type="stmt"/>
+        <line num="38" count="10" type="stmt"/>
+        <line num="40" count="10" type="stmt"/>
+        <line num="42" count="10" type="cond" truecount="2" falsecount="0"/>
+        <line num="43" count="1" type="stmt"/>
+        <line num="49" count="9" type="cond" truecount="2" falsecount="0"/>
+        <line num="50" count="1" type="stmt"/>
+        <line num="56" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="57" count="1" type="stmt"/>
+        <line num="63" count="7" type="stmt"/>
+        <line num="69" count="6" type="stmt"/>
+        <line num="71" count="6" type="stmt"/>
+        <line num="73" count="6" type="stmt"/>
+        <line num="79" count="6" type="stmt"/>
+        <line num="81" count="6" type="cond" truecount="2" falsecount="0"/>
+        <line num="82" count="3" type="stmt"/>
+        <line num="83" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="84" count="2" type="stmt"/>
+        <line num="87" count="6" type="cond" truecount="2" falsecount="0"/>
+        <line num="91" count="5" type="stmt"/>
+        <line num="102" count="6" type="stmt"/>
+        <line num="109" count="1" type="stmt"/>
+        <line num="111" count="1" type="stmt"/>
+        <line num="120" count="12" type="stmt"/>
+        <line num="121" count="4" type="stmt"/>
+        <line num="122" count="4" type="stmt"/>
+        <line num="124" count="4" type="stmt"/>
+        <line num="126" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="127" count="1" type="stmt"/>
+        <line num="133" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="134" count="1" type="stmt"/>
+        <line num="140" count="1" type="stmt"/>
+        <line num="146" count="1" type="stmt"/>
+        <line num="153" count="1" type="stmt"/>
+        <line num="155" count="1" type="stmt"/>
+        <line num="163" count="12" type="stmt"/>
       </file>
       <file name="monitoringController.js" path="F:\helpdesk-pro\controllers\monitoringController.js">
-        <metrics statements="22" coveredstatements="18" conditionals="0" coveredconditionals="0" methods="4" coveredmethods="4"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
-        <line num="5" count="1" type="stmt"/>
-        <line num="6" count="1" type="stmt"/>
-        <line num="8" count="1" type="stmt"/>
-        <line num="14" count="0" type="stmt"/>
-        <line num="22" count="6" type="stmt"/>
-        <line num="23" count="2" type="stmt"/>
-        <line num="24" count="2" type="stmt"/>
-        <line num="26" count="2" type="stmt"/>
-        <line num="35" count="0" type="stmt"/>
-        <line num="42" count="6" type="stmt"/>
-        <line num="43" count="2" type="stmt"/>
-        <line num="44" count="2" type="stmt"/>
-        <line num="46" count="2" type="stmt"/>
-        <line num="52" count="0" type="stmt"/>
-        <line num="59" count="6" type="stmt"/>
-        <line num="60" count="2" type="stmt"/>
-        <line num="61" count="2" type="stmt"/>
-        <line num="63" count="2" type="stmt"/>
-        <line num="69" count="0" type="stmt"/>
-        <line num="76" count="6" type="stmt"/>
+        <metrics statements="22" coveredstatements="22" conditionals="0" coveredconditionals="0" methods="4" coveredmethods="4"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="4" count="12" type="stmt"/>
+        <line num="5" count="3" type="stmt"/>
+        <line num="6" count="3" type="stmt"/>
+        <line num="8" count="2" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="22" count="12" type="stmt"/>
+        <line num="23" count="4" type="stmt"/>
+        <line num="24" count="4" type="stmt"/>
+        <line num="26" count="3" type="stmt"/>
+        <line num="35" count="1" type="stmt"/>
+        <line num="42" count="12" type="stmt"/>
+        <line num="43" count="4" type="stmt"/>
+        <line num="44" count="4" type="stmt"/>
+        <line num="46" count="3" type="stmt"/>
+        <line num="52" count="1" type="stmt"/>
+        <line num="59" count="12" type="stmt"/>
+        <line num="60" count="4" type="stmt"/>
+        <line num="61" count="4" type="stmt"/>
+        <line num="63" count="3" type="stmt"/>
+        <line num="69" count="1" type="stmt"/>
+        <line num="76" count="12" type="stmt"/>
       </file>
       <file name="notificationController.js" path="F:\helpdesk-pro\controllers\notificationController.js">
-        <metrics statements="27" coveredstatements="21" conditionals="4" coveredconditionals="4" methods="3" coveredmethods="3"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
-        <line num="5" count="4" type="stmt"/>
-        <line num="6" count="4" type="cond" truecount="2" falsecount="0"/>
-        <line num="7" count="4" type="stmt"/>
-        <line num="8" count="4" type="stmt"/>
-        <line num="10" count="4" type="stmt"/>
-        <line num="21" count="4" type="stmt"/>
-        <line num="25" count="4" type="stmt"/>
-        <line num="29" count="4" type="stmt"/>
-        <line num="42" count="0" type="stmt"/>
-        <line num="44" count="0" type="stmt"/>
-        <line num="53" count="6" type="stmt"/>
-        <line num="54" count="3" type="stmt"/>
-        <line num="55" count="3" type="stmt"/>
-        <line num="69" count="3" type="cond" truecount="2" falsecount="0"/>
-        <line num="70" count="2" type="stmt"/>
-        <line num="76" count="1" type="stmt"/>
-        <line num="83" count="0" type="stmt"/>
-        <line num="85" count="0" type="stmt"/>
-        <line num="94" count="6" type="stmt"/>
-        <line num="95" count="2" type="stmt"/>
-        <line num="96" count="2" type="stmt"/>
-        <line num="106" count="2" type="stmt"/>
-        <line num="113" count="0" type="stmt"/>
-        <line num="115" count="0" type="stmt"/>
-        <line num="123" count="6" type="stmt"/>
+        <metrics statements="27" coveredstatements="27" conditionals="4" coveredconditionals="4" methods="3" coveredmethods="3"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="4" count="12" type="stmt"/>
+        <line num="5" count="7" type="stmt"/>
+        <line num="6" count="7" type="cond" truecount="2" falsecount="0"/>
+        <line num="7" count="7" type="stmt"/>
+        <line num="8" count="7" type="stmt"/>
+        <line num="10" count="7" type="stmt"/>
+        <line num="21" count="6" type="stmt"/>
+        <line num="25" count="6" type="stmt"/>
+        <line num="29" count="6" type="stmt"/>
+        <line num="42" count="1" type="stmt"/>
+        <line num="44" count="1" type="stmt"/>
+        <line num="53" count="12" type="stmt"/>
+        <line num="54" count="6" type="stmt"/>
+        <line num="55" count="6" type="stmt"/>
+        <line num="69" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="70" count="3" type="stmt"/>
+        <line num="76" count="2" type="stmt"/>
+        <line num="83" count="1" type="stmt"/>
+        <line num="85" count="1" type="stmt"/>
+        <line num="94" count="12" type="stmt"/>
+        <line num="95" count="4" type="stmt"/>
+        <line num="96" count="4" type="stmt"/>
+        <line num="106" count="3" type="stmt"/>
+        <line num="113" count="1" type="stmt"/>
+        <line num="115" count="1" type="stmt"/>
+        <line num="123" count="12" type="stmt"/>
       </file>
       <file name="queueController.js" path="F:\helpdesk-pro\controllers\queueController.js">
-        <metrics statements="60" coveredstatements="8" conditionals="36" coveredconditionals="0" methods="6" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="5" count="6" type="stmt"/>
-        <line num="6" count="0" type="stmt"/>
-        <line num="7" count="0" type="stmt"/>
-        <line num="16" count="0" type="stmt"/>
-        <line num="18" count="0" type="stmt"/>
-        <line num="25" count="0" type="stmt"/>
-        <line num="30" count="0" type="stmt"/>
-        <line num="39" count="6" type="stmt"/>
-        <line num="40" count="0" type="stmt"/>
-        <line num="41" count="0" type="stmt"/>
-        <line num="49" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="51" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="52" count="0" type="stmt"/>
-        <line num="59" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="60" count="0" type="stmt"/>
-        <line num="65" count="0" type="stmt"/>
-        <line num="66" count="0" type="stmt"/>
-        <line num="68" count="0" type="stmt"/>
-        <line num="75" count="0" type="stmt"/>
-        <line num="76" count="0" type="stmt"/>
-        <line num="89" count="0" type="stmt"/>
-        <line num="91" count="0" type="stmt"/>
-        <line num="103" count="0" type="stmt"/>
-        <line num="107" count="0" type="stmt"/>
-        <line num="116" count="6" type="stmt"/>
-        <line num="117" count="0" type="stmt"/>
-        <line num="118" count="0" type="stmt"/>
-        <line num="120" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="121" count="0" type="stmt"/>
-        <line num="127" count="0" type="stmt"/>
-        <line num="129" count="0" type="stmt"/>
-        <line num="147" count="0" type="stmt"/>
-        <line num="152" count="0" type="stmt"/>
-        <line num="161" count="6" type="stmt"/>
-        <line num="162" count="0" type="stmt"/>
-        <line num="163" count="0" type="stmt"/>
-        <line num="165" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="166" count="0" type="stmt"/>
-        <line num="172" count="0" type="stmt"/>
-        <line num="174" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="175" count="0" type="stmt"/>
-        <line num="181" count="0" type="stmt"/>
-        <line num="183" count="0" type="stmt"/>
-        <line num="189" count="0" type="stmt"/>
-        <line num="193" count="0" type="stmt"/>
-        <line num="202" count="6" type="stmt"/>
-        <line num="203" count="0" type="stmt"/>
-        <line num="204" count="0" type="stmt"/>
-        <line num="206" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="207" count="0" type="stmt"/>
-        <line num="213" count="0" type="stmt"/>
-        <line num="215" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="216" count="0" type="stmt"/>
-        <line num="222" count="0" type="stmt"/>
-        <line num="224" count="0" type="stmt"/>
-        <line num="230" count="0" type="stmt"/>
-        <line num="235" count="0" type="stmt"/>
-        <line num="243" count="6" type="stmt"/>
+        <metrics statements="60" coveredstatements="60" conditionals="36" coveredconditionals="30" methods="6" coveredmethods="6"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="2" count="12" type="stmt"/>
+        <line num="5" count="12" type="stmt"/>
+        <line num="6" count="2" type="stmt"/>
+        <line num="7" count="2" type="stmt"/>
+        <line num="16" count="1" type="stmt"/>
+        <line num="18" count="1" type="stmt"/>
+        <line num="25" count="1" type="stmt"/>
+        <line num="30" count="1" type="stmt"/>
+        <line num="39" count="12" type="stmt"/>
+        <line num="40" count="4" type="stmt"/>
+        <line num="41" count="4" type="stmt"/>
+        <line num="49" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="51" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="52" count="1" type="stmt"/>
+        <line num="59" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="60" count="3" type="stmt"/>
+        <line num="65" count="3" type="stmt"/>
+        <line num="66" count="3" type="stmt"/>
+        <line num="68" count="3" type="stmt"/>
+        <line num="75" count="2" type="stmt"/>
+        <line num="76" count="1" type="stmt"/>
+        <line num="89" count="2" type="stmt"/>
+        <line num="91" count="2" type="stmt"/>
+        <line num="103" count="1" type="stmt"/>
+        <line num="107" count="1" type="stmt"/>
+        <line num="116" count="12" type="stmt"/>
+        <line num="117" count="3" type="stmt"/>
+        <line num="118" count="3" type="stmt"/>
+        <line num="120" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="121" count="1" type="stmt"/>
+        <line num="127" count="1" type="stmt"/>
+        <line num="129" count="1" type="stmt"/>
+        <line num="147" count="1" type="stmt"/>
+        <line num="152" count="1" type="stmt"/>
+        <line num="161" count="12" type="stmt"/>
+        <line num="162" count="4" type="stmt"/>
+        <line num="163" count="4" type="stmt"/>
+        <line num="165" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="166" count="1" type="stmt"/>
+        <line num="172" count="2" type="stmt"/>
+        <line num="174" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="175" count="1" type="stmt"/>
+        <line num="181" count="1" type="stmt"/>
+        <line num="183" count="1" type="stmt"/>
+        <line num="189" count="1" type="stmt"/>
+        <line num="193" count="1" type="stmt"/>
+        <line num="202" count="12" type="stmt"/>
+        <line num="203" count="4" type="stmt"/>
+        <line num="204" count="4" type="stmt"/>
+        <line num="206" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="207" count="1" type="stmt"/>
+        <line num="213" count="2" type="stmt"/>
+        <line num="215" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="216" count="1" type="stmt"/>
+        <line num="222" count="1" type="stmt"/>
+        <line num="224" count="1" type="stmt"/>
+        <line num="230" count="1" type="stmt"/>
+        <line num="235" count="1" type="stmt"/>
+        <line num="243" count="12" type="stmt"/>
       </file>
       <file name="ticketController.js" path="F:\helpdesk-pro\controllers\ticketController.js">
-        <metrics statements="82" coveredstatements="68" conditionals="20" coveredconditionals="18" methods="6" coveredmethods="6"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="6" count="6" type="stmt"/>
-        <line num="7" count="2" type="stmt"/>
-        <line num="8" count="2" type="stmt"/>
-        <line num="10" count="2" type="stmt"/>
-        <line num="20" count="2" type="stmt"/>
-        <line num="27" count="0" type="stmt"/>
-        <line num="29" count="0" type="stmt"/>
-        <line num="37" count="6" type="stmt"/>
-        <line num="38" count="1" type="stmt"/>
-        <line num="39" count="1" type="cond" truecount="2" falsecount="0"/>
-        <line num="40" count="1" type="stmt"/>
-        <line num="41" count="1" type="stmt"/>
-        <line num="43" count="1" type="stmt"/>
-        <line num="54" count="1" type="stmt"/>
-        <line num="58" count="1" type="stmt"/>
-        <line num="70" count="0" type="stmt"/>
-        <line num="72" count="0" type="stmt"/>
-        <line num="79" count="6" type="stmt"/>
-        <line num="80" count="4" type="stmt"/>
-        <line num="81" count="4" type="stmt"/>
-        <line num="82" count="4" type="stmt"/>
-        <line num="85" count="4" type="stmt"/>
-        <line num="91" count="4" type="cond" truecount="2" falsecount="0"/>
-        <line num="92" count="1" type="stmt"/>
-        <line num="99" count="3" type="stmt"/>
-        <line num="101" count="3" type="cond" truecount="1" falsecount="1"/>
-        <line num="102" count="0" type="stmt"/>
-        <line num="109" count="3" type="stmt"/>
-        <line num="111" count="3" type="stmt"/>
-        <line num="112" count="3" type="stmt"/>
-        <line num="114" count="3" type="stmt"/>
-        <line num="124" count="3" type="stmt"/>
-        <line num="125" count="3" type="stmt"/>
-        <line num="127" count="3" type="stmt"/>
-        <line num="134" count="0" type="stmt"/>
-        <line num="136" count="0" type="stmt"/>
-        <line num="143" count="6" type="stmt"/>
-        <line num="144" count="1" type="stmt"/>
-        <line num="145" count="1" type="cond" truecount="2" falsecount="0"/>
-        <line num="146" count="1" type="stmt"/>
-        <line num="147" count="1" type="stmt"/>
-        <line num="148" count="1" type="stmt"/>
-        <line num="158" count="1" type="stmt"/>
-        <line num="162" count="1" type="stmt"/>
-        <line num="174" count="0" type="stmt"/>
-        <line num="176" count="0" type="stmt"/>
-        <line num="183" count="6" type="stmt"/>
-        <line num="184" count="4" type="stmt"/>
-        <line num="185" count="4" type="stmt"/>
-        <line num="186" count="4" type="stmt"/>
-        <line num="189" count="4" type="stmt"/>
-        <line num="194" count="4" type="cond" truecount="1" falsecount="1"/>
-        <line num="195" count="0" type="stmt"/>
-        <line num="202" count="4" type="cond" truecount="2" falsecount="0"/>
-        <line num="203" count="1" type="stmt"/>
-        <line num="209" count="3" type="stmt"/>
-        <line num="211" count="3" type="stmt"/>
-        <line num="212" count="3" type="stmt"/>
-        <line num="214" count="3" type="stmt"/>
-        <line num="223" count="3" type="stmt"/>
-        <line num="224" count="3" type="stmt"/>
-        <line num="226" count="3" type="stmt"/>
-        <line num="233" count="0" type="stmt"/>
-        <line num="235" count="0" type="stmt"/>
-        <line num="242" count="6" type="stmt"/>
-        <line num="243" count="4" type="stmt"/>
-        <line num="244" count="4" type="stmt"/>
-        <line num="247" count="4" type="stmt"/>
-        <line num="252" count="4" type="cond" truecount="2" falsecount="0"/>
-        <line num="253" count="2" type="stmt"/>
-        <line num="257" count="2" type="cond" truecount="2" falsecount="0"/>
-        <line num="258" count="1" type="stmt"/>
-        <line num="263" count="4" type="stmt"/>
-        <line num="267" count="4" type="cond" truecount="2" falsecount="0"/>
-        <line num="268" count="2" type="stmt"/>
-        <line num="274" count="2" type="stmt"/>
-        <line num="280" count="0" type="stmt"/>
-        <line num="282" count="0" type="stmt"/>
-        <line num="289" count="6" type="stmt"/>
+        <metrics statements="82" coveredstatements="82" conditionals="20" coveredconditionals="20" methods="6" coveredmethods="6"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="2" count="12" type="stmt"/>
+        <line num="3" count="12" type="stmt"/>
+        <line num="6" count="12" type="stmt"/>
+        <line num="7" count="5" type="stmt"/>
+        <line num="8" count="5" type="stmt"/>
+        <line num="10" count="5" type="stmt"/>
+        <line num="20" count="4" type="stmt"/>
+        <line num="27" count="1" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="37" count="12" type="stmt"/>
+        <line num="38" count="4" type="stmt"/>
+        <line num="39" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="40" count="4" type="stmt"/>
+        <line num="41" count="4" type="stmt"/>
+        <line num="43" count="4" type="stmt"/>
+        <line num="54" count="3" type="stmt"/>
+        <line num="58" count="3" type="stmt"/>
+        <line num="70" count="1" type="stmt"/>
+        <line num="72" count="1" type="stmt"/>
+        <line num="79" count="12" type="stmt"/>
+        <line num="80" count="8" type="stmt"/>
+        <line num="81" count="8" type="stmt"/>
+        <line num="82" count="8" type="stmt"/>
+        <line num="85" count="8" type="stmt"/>
+        <line num="91" count="7" type="cond" truecount="2" falsecount="0"/>
+        <line num="92" count="2" type="stmt"/>
+        <line num="99" count="5" type="stmt"/>
+        <line num="101" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="102" count="1" type="stmt"/>
+        <line num="109" count="4" type="stmt"/>
+        <line num="111" count="4" type="stmt"/>
+        <line num="112" count="4" type="stmt"/>
+        <line num="114" count="4" type="stmt"/>
+        <line num="124" count="4" type="stmt"/>
+        <line num="125" count="4" type="stmt"/>
+        <line num="127" count="4" type="stmt"/>
+        <line num="134" count="1" type="stmt"/>
+        <line num="136" count="1" type="stmt"/>
+        <line num="143" count="12" type="stmt"/>
+        <line num="144" count="3" type="stmt"/>
+        <line num="145" count="3" type="cond" truecount="2" falsecount="0"/>
+        <line num="146" count="3" type="stmt"/>
+        <line num="147" count="3" type="stmt"/>
+        <line num="148" count="3" type="stmt"/>
+        <line num="158" count="2" type="stmt"/>
+        <line num="162" count="2" type="stmt"/>
+        <line num="174" count="1" type="stmt"/>
+        <line num="176" count="1" type="stmt"/>
+        <line num="183" count="12" type="stmt"/>
+        <line num="184" count="8" type="stmt"/>
+        <line num="185" count="8" type="stmt"/>
+        <line num="186" count="8" type="stmt"/>
+        <line num="189" count="8" type="stmt"/>
+        <line num="194" count="7" type="cond" truecount="2" falsecount="0"/>
+        <line num="195" count="1" type="stmt"/>
+        <line num="202" count="6" type="cond" truecount="2" falsecount="0"/>
+        <line num="203" count="2" type="stmt"/>
+        <line num="209" count="4" type="stmt"/>
+        <line num="211" count="4" type="stmt"/>
+        <line num="212" count="4" type="stmt"/>
+        <line num="214" count="4" type="stmt"/>
+        <line num="223" count="4" type="stmt"/>
+        <line num="224" count="4" type="stmt"/>
+        <line num="226" count="4" type="stmt"/>
+        <line num="233" count="1" type="stmt"/>
+        <line num="235" count="1" type="stmt"/>
+        <line num="242" count="12" type="stmt"/>
+        <line num="243" count="9" type="stmt"/>
+        <line num="244" count="9" type="stmt"/>
+        <line num="247" count="9" type="stmt"/>
+        <line num="252" count="9" type="cond" truecount="2" falsecount="0"/>
+        <line num="253" count="5" type="stmt"/>
+        <line num="257" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="258" count="2" type="stmt"/>
+        <line num="263" count="9" type="stmt"/>
+        <line num="267" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="268" count="3" type="stmt"/>
+        <line num="274" count="5" type="stmt"/>
+        <line num="280" count="1" type="stmt"/>
+        <line num="282" count="1" type="stmt"/>
+        <line num="289" count="12" type="stmt"/>
       </file>
     </package>
     <package name="helpdesk-pro.middleware">
-      <metrics statements="47" coveredstatements="40" conditionals="18" coveredconditionals="9" methods="7" coveredmethods="6"/>
+      <metrics statements="47" coveredstatements="47" conditionals="18" coveredconditionals="18" methods="7" coveredmethods="7"/>
       <file name="apiLimiter.js" path="F:\helpdesk-pro\middleware\apiLimiter.js">
         <metrics statements="4" coveredstatements="4" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
-        <line num="11" count="67" type="stmt"/>
-        <line num="19" count="6" type="stmt"/>
+        <line num="2" count="11" type="stmt"/>
+        <line num="4" count="11" type="stmt"/>
+        <line num="11" count="69" type="stmt"/>
+        <line num="19" count="11" type="stmt"/>
       </file>
       <file name="authLimiter.js" path="F:\helpdesk-pro\middleware\authLimiter.js">
         <metrics statements="4" coveredstatements="4" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
+        <line num="2" count="11" type="stmt"/>
+        <line num="4" count="11" type="stmt"/>
         <line num="11" count="12" type="stmt"/>
-        <line num="19" count="6" type="stmt"/>
+        <line num="19" count="11" type="stmt"/>
       </file>
       <file name="authMiddleware.js" path="F:\helpdesk-pro\middleware\authMiddleware.js">
-        <metrics statements="18" coveredstatements="15" conditionals="8" coveredconditionals="6" methods="1" coveredmethods="1"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
-        <line num="5" count="54" type="stmt"/>
-        <line num="6" count="54" type="stmt"/>
-        <line num="8" count="54" type="cond" truecount="4" falsecount="0"/>
-        <line num="9" count="7" type="stmt"/>
-        <line num="15" count="47" type="stmt"/>
-        <line num="17" count="47" type="stmt"/>
-        <line num="22" count="47" type="stmt"/>
-        <line num="25" count="47" type="cond" truecount="1" falsecount="1"/>
-        <line num="26" count="0" type="stmt"/>
-        <line num="32" count="47" type="cond" truecount="1" falsecount="1"/>
-        <line num="33" count="0" type="stmt"/>
-        <line num="39" count="47" type="stmt"/>
-        <line num="41" count="47" type="stmt"/>
-        <line num="44" count="0" type="stmt"/>
-        <line num="51" count="6" type="stmt"/>
+        <metrics statements="18" coveredstatements="18" conditionals="8" coveredconditionals="8" methods="1" coveredmethods="1"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="2" count="12" type="stmt"/>
+        <line num="4" count="12" type="stmt"/>
+        <line num="5" count="61" type="stmt"/>
+        <line num="6" count="61" type="stmt"/>
+        <line num="8" count="61" type="cond" truecount="4" falsecount="0"/>
+        <line num="9" count="9" type="stmt"/>
+        <line num="15" count="52" type="stmt"/>
+        <line num="17" count="52" type="stmt"/>
+        <line num="22" count="51" type="stmt"/>
+        <line num="25" count="50" type="cond" truecount="2" falsecount="0"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="32" count="49" type="cond" truecount="2" falsecount="0"/>
+        <line num="33" count="1" type="stmt"/>
+        <line num="39" count="48" type="stmt"/>
+        <line num="41" count="48" type="stmt"/>
+        <line num="44" count="2" type="stmt"/>
+        <line num="51" count="12" type="stmt"/>
       </file>
       <file name="errorMiddleware.js" path="F:\helpdesk-pro\middleware\errorMiddleware.js">
-        <metrics statements="6" coveredstatements="3" conditionals="6" coveredconditionals="0" methods="1" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="5" count="0" type="stmt"/>
-        <line num="13" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="15" count="0" type="stmt"/>
-        <line num="23" count="6" type="stmt"/>
+        <metrics statements="6" coveredstatements="6" conditionals="6" coveredconditionals="6" methods="1" coveredmethods="1"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="3" count="12" type="stmt"/>
+        <line num="5" count="7" type="stmt"/>
+        <line num="13" count="7" type="cond" truecount="2" falsecount="0"/>
+        <line num="15" count="7" type="stmt"/>
+        <line num="23" count="12" type="stmt"/>
       </file>
       <file name="requestId.js" path="F:\helpdesk-pro\middleware\requestId.js">
         <metrics statements="7" coveredstatements="7" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="4" count="67" type="stmt"/>
-        <line num="6" count="67" type="stmt"/>
-        <line num="8" count="67" type="stmt"/>
-        <line num="10" count="67" type="stmt"/>
-        <line num="13" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="3" count="11" type="stmt"/>
+        <line num="4" count="71" type="stmt"/>
+        <line num="6" count="71" type="stmt"/>
+        <line num="8" count="71" type="stmt"/>
+        <line num="10" count="71" type="stmt"/>
+        <line num="13" count="11" type="stmt"/>
       </file>
       <file name="roleMiddleware.js" path="F:\helpdesk-pro\middleware\roleMiddleware.js">
-        <metrics statements="8" coveredstatements="7" conditionals="4" coveredconditionals="3" methods="2" coveredmethods="2"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="2" count="78" type="stmt"/>
-        <line num="4" count="36" type="cond" truecount="1" falsecount="1"/>
-        <line num="5" count="0" type="stmt"/>
-        <line num="11" count="36" type="cond" truecount="2" falsecount="0"/>
-        <line num="12" count="8" type="stmt"/>
-        <line num="18" count="28" type="stmt"/>
-        <line num="22" count="6" type="stmt"/>
+        <metrics statements="8" coveredstatements="8" conditionals="4" coveredconditionals="4" methods="2" coveredmethods="2"/>
+        <line num="1" count="14" type="stmt"/>
+        <line num="2" count="153" type="stmt"/>
+        <line num="4" count="60" type="cond" truecount="2" falsecount="0"/>
+        <line num="5" count="1" type="stmt"/>
+        <line num="11" count="59" type="cond" truecount="2" falsecount="0"/>
+        <line num="12" count="17" type="stmt"/>
+        <line num="18" count="42" type="stmt"/>
+        <line num="22" count="14" type="stmt"/>
       </file>
     </package>
     <package name="helpdesk-pro.models">
       <metrics statements="21" coveredstatements="21" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
       <file name="Message.js" path="F:\helpdesk-pro\models\Message.js">
         <metrics statements="5" coveredstatements="5" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="31" count="6" type="stmt"/>
-        <line num="33" count="6" type="stmt"/>
-        <line num="35" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="3" count="11" type="stmt"/>
+        <line num="31" count="11" type="stmt"/>
+        <line num="33" count="11" type="stmt"/>
+        <line num="35" count="11" type="stmt"/>
       </file>
       <file name="Notification.js" path="F:\helpdesk-pro\models\Notification.js">
         <metrics statements="6" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-        <line num="1" count="7" type="stmt"/>
-        <line num="3" count="7" type="stmt"/>
-        <line num="54" count="7" type="stmt"/>
-        <line num="59" count="7" type="stmt"/>
-        <line num="69" count="7" type="stmt"/>
-        <line num="74" count="7" type="stmt"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="3" count="12" type="stmt"/>
+        <line num="54" count="12" type="stmt"/>
+        <line num="59" count="12" type="stmt"/>
+        <line num="69" count="12" type="stmt"/>
+        <line num="74" count="12" type="stmt"/>
       </file>
       <file name="Ticket.js" path="F:\helpdesk-pro\models\Ticket.js">
         <metrics statements="6" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="55" count="6" type="stmt"/>
-        <line num="57" count="6" type="stmt"/>
-        <line num="58" count="6" type="stmt"/>
-        <line num="60" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="3" count="11" type="stmt"/>
+        <line num="55" count="11" type="stmt"/>
+        <line num="57" count="11" type="stmt"/>
+        <line num="58" count="11" type="stmt"/>
+        <line num="60" count="11" type="stmt"/>
       </file>
       <file name="User.js" path="F:\helpdesk-pro\models\User.js">
         <metrics statements="4" coveredstatements="4" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-        <line num="1" count="7" type="stmt"/>
-        <line num="3" count="7" type="stmt"/>
-        <line num="44" count="7" type="stmt"/>
-        <line num="46" count="7" type="stmt"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="3" count="12" type="stmt"/>
+        <line num="44" count="12" type="stmt"/>
+        <line num="46" count="12" type="stmt"/>
       </file>
     </package>
     <package name="helpdesk-pro.queues">
       <metrics statements="6" coveredstatements="6" conditionals="4" coveredconditionals="4" methods="1" coveredmethods="1"/>
       <file name="notificationQueue.js" path="F:\helpdesk-pro\queues\notificationQueue.js">
         <metrics statements="6" coveredstatements="6" conditionals="4" coveredconditionals="4" methods="1" coveredmethods="1"/>
-        <line num="1" count="7" type="stmt"/>
-        <line num="2" count="7" type="stmt"/>
-        <line num="4" count="7" type="stmt"/>
-        <line num="23" count="7" type="stmt"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="2" count="12" type="stmt"/>
+        <line num="4" count="12" type="stmt"/>
+        <line num="23" count="12" type="stmt"/>
         <line num="24" count="1" type="stmt"/>
-        <line num="30" count="7" type="stmt"/>
+        <line num="30" count="12" type="stmt"/>
       </file>
     </package>
     <package name="helpdesk-pro.routes">
-      <metrics statements="105" coveredstatements="97" conditionals="8" coveredconditionals="6" methods="10" coveredmethods="5"/>
+      <metrics statements="105" coveredstatements="105" conditionals="8" coveredconditionals="8" methods="10" coveredmethods="10"/>
       <file name="authRoutes.js" path="F:\helpdesk-pro\routes\authRoutes.js">
         <metrics statements="16" coveredstatements="16" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
-        <line num="11" count="6" type="stmt"/>
-        <line num="13" count="6" type="stmt"/>
-        <line num="16" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="2" count="11" type="stmt"/>
+        <line num="3" count="11" type="stmt"/>
+        <line num="4" count="11" type="stmt"/>
+        <line num="11" count="11" type="stmt"/>
+        <line num="13" count="11" type="stmt"/>
+        <line num="16" count="11" type="stmt"/>
         <line num="17" count="12" type="stmt"/>
         <line num="19" count="12" type="cond" truecount="2" falsecount="0"/>
         <line num="20" count="2" type="stmt"/>
         <line num="22" count="4" type="stmt"/>
         <line num="29" count="10" type="stmt"/>
-        <line num="72" count="6" type="stmt"/>
-        <line num="131" count="6" type="stmt"/>
-        <line num="169" count="6" type="stmt"/>
-        <line num="171" count="6" type="stmt"/>
+        <line num="72" count="11" type="stmt"/>
+        <line num="131" count="11" type="stmt"/>
+        <line num="169" count="11" type="stmt"/>
+        <line num="171" count="11" type="stmt"/>
       </file>
       <file name="healthRoutes.js" path="F:\helpdesk-pro\routes\healthRoutes.js">
         <metrics statements="5" coveredstatements="5" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="5" count="6" type="stmt"/>
-        <line num="7" count="6" type="stmt"/>
-        <line num="10" count="6" type="stmt"/>
-        <line num="12" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="5" count="11" type="stmt"/>
+        <line num="7" count="11" type="stmt"/>
+        <line num="10" count="11" type="stmt"/>
+        <line num="12" count="11" type="stmt"/>
       </file>
       <file name="messageRoutes.js" path="F:\helpdesk-pro\routes\messageRoutes.js">
-        <metrics statements="15" coveredstatements="10" conditionals="2" coveredconditionals="0" methods="2" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="6" count="6" type="stmt"/>
-        <line num="8" count="6" type="stmt"/>
-        <line num="9" count="6" type="stmt"/>
-        <line num="14" count="6" type="stmt"/>
-        <line num="16" count="6" type="stmt"/>
-        <line num="19" count="6" type="stmt"/>
-        <line num="20" count="0" type="stmt"/>
-        <line num="22" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="23" count="0" type="stmt"/>
-        <line num="25" count="0" type="stmt"/>
-        <line num="32" count="0" type="stmt"/>
-        <line num="128" count="6" type="stmt"/>
-        <line num="148" count="6" type="stmt"/>
-        <line num="161" count="6" type="stmt"/>
+        <metrics statements="15" coveredstatements="15" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="6" count="12" type="stmt"/>
+        <line num="8" count="12" type="stmt"/>
+        <line num="9" count="12" type="stmt"/>
+        <line num="14" count="12" type="stmt"/>
+        <line num="16" count="12" type="stmt"/>
+        <line num="19" count="12" type="stmt"/>
+        <line num="20" count="8" type="stmt"/>
+        <line num="22" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="23" count="6" type="stmt"/>
+        <line num="25" count="7" type="stmt"/>
+        <line num="32" count="2" type="stmt"/>
+        <line num="128" count="12" type="stmt"/>
+        <line num="148" count="12" type="stmt"/>
+        <line num="161" count="12" type="stmt"/>
       </file>
       <file name="monitoringRoutes.js" path="F:\helpdesk-pro\routes\monitoringRoutes.js">
         <metrics statements="12" coveredstatements="12" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
-        <line num="11" count="6" type="stmt"/>
-        <line num="12" count="6" type="stmt"/>
-        <line num="15" count="6" type="stmt"/>
-        <line num="16" count="6" type="stmt"/>
-        <line num="38" count="6" type="stmt"/>
-        <line num="59" count="6" type="stmt"/>
-        <line num="80" count="6" type="stmt"/>
-        <line num="101" count="6" type="stmt"/>
-        <line num="103" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="3" count="11" type="stmt"/>
+        <line num="4" count="11" type="stmt"/>
+        <line num="11" count="11" type="stmt"/>
+        <line num="12" count="11" type="stmt"/>
+        <line num="15" count="11" type="stmt"/>
+        <line num="16" count="11" type="stmt"/>
+        <line num="38" count="11" type="stmt"/>
+        <line num="59" count="11" type="stmt"/>
+        <line num="80" count="11" type="stmt"/>
+        <line num="101" count="11" type="stmt"/>
+        <line num="103" count="11" type="stmt"/>
       </file>
       <file name="notificationRoutes.js" path="F:\helpdesk-pro\routes\notificationRoutes.js">
         <metrics statements="14" coveredstatements="14" conditionals="2" coveredconditionals="2" methods="1" coveredmethods="1"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="5" count="6" type="stmt"/>
-        <line num="7" count="6" type="stmt"/>
-        <line num="13" count="6" type="stmt"/>
-        <line num="15" count="6" type="stmt"/>
-        <line num="17" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="5" count="11" type="stmt"/>
+        <line num="7" count="11" type="stmt"/>
+        <line num="13" count="11" type="stmt"/>
+        <line num="15" count="11" type="stmt"/>
+        <line num="17" count="11" type="stmt"/>
         <line num="18" count="4" type="stmt"/>
         <line num="20" count="4" type="cond" truecount="2" falsecount="0"/>
         <line num="21" count="1" type="stmt"/>
         <line num="27" count="3" type="stmt"/>
-        <line num="112" count="6" type="stmt"/>
-        <line num="115" count="6" type="stmt"/>
-        <line num="122" count="6" type="stmt"/>
-        <line num="134" count="6" type="stmt"/>
+        <line num="112" count="11" type="stmt"/>
+        <line num="115" count="11" type="stmt"/>
+        <line num="122" count="11" type="stmt"/>
+        <line num="134" count="11" type="stmt"/>
       </file>
       <file name="queueRoutes.js" path="F:\helpdesk-pro\routes\queueRoutes.js">
         <metrics statements="13" coveredstatements="13" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
-        <line num="12" count="6" type="stmt"/>
-        <line num="14" count="6" type="stmt"/>
-        <line num="17" count="6" type="stmt"/>
-        <line num="18" count="6" type="stmt"/>
-        <line num="200" count="6" type="stmt"/>
-        <line num="203" count="6" type="stmt"/>
-        <line num="206" count="6" type="stmt"/>
-        <line num="209" count="6" type="stmt"/>
-        <line num="212" count="6" type="stmt"/>
-        <line num="214" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="3" count="11" type="stmt"/>
+        <line num="4" count="11" type="stmt"/>
+        <line num="12" count="11" type="stmt"/>
+        <line num="14" count="11" type="stmt"/>
+        <line num="17" count="11" type="stmt"/>
+        <line num="18" count="11" type="stmt"/>
+        <line num="200" count="11" type="stmt"/>
+        <line num="203" count="11" type="stmt"/>
+        <line num="206" count="11" type="stmt"/>
+        <line num="209" count="11" type="stmt"/>
+        <line num="212" count="11" type="stmt"/>
+        <line num="214" count="11" type="stmt"/>
       </file>
       <file name="roleRoutes.js" path="F:\helpdesk-pro\routes\roleRoutes.js">
-        <metrics statements="11" coveredstatements="8" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
-        <line num="6" count="6" type="stmt"/>
-        <line num="9" count="6" type="stmt"/>
-        <line num="14" count="0" type="stmt"/>
-        <line num="22" count="6" type="stmt"/>
-        <line num="27" count="0" type="stmt"/>
-        <line num="35" count="6" type="stmt"/>
-        <line num="40" count="0" type="stmt"/>
-        <line num="47" count="6" type="stmt"/>
+        <metrics statements="11" coveredstatements="11" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="3"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="3" count="12" type="stmt"/>
+        <line num="4" count="12" type="stmt"/>
+        <line num="6" count="12" type="stmt"/>
+        <line num="9" count="12" type="stmt"/>
+        <line num="14" count="1" type="stmt"/>
+        <line num="22" count="12" type="stmt"/>
+        <line num="27" count="2" type="stmt"/>
+        <line num="35" count="12" type="stmt"/>
+        <line num="40" count="1" type="stmt"/>
+        <line num="47" count="12" type="stmt"/>
       </file>
       <file name="ticketRoutes.js" path="F:\helpdesk-pro\routes\ticketRoutes.js">
         <metrics statements="19" coveredstatements="19" conditionals="2" coveredconditionals="2" methods="2" coveredmethods="2"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="2" count="6" type="stmt"/>
-        <line num="4" count="6" type="stmt"/>
-        <line num="5" count="6" type="stmt"/>
-        <line num="14" count="6" type="stmt"/>
-        <line num="16" count="6" type="stmt"/>
-        <line num="19" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="2" count="11" type="stmt"/>
+        <line num="4" count="11" type="stmt"/>
+        <line num="5" count="11" type="stmt"/>
+        <line num="14" count="11" type="stmt"/>
+        <line num="16" count="11" type="stmt"/>
+        <line num="19" count="11" type="stmt"/>
         <line num="20" count="19" type="stmt"/>
         <line num="22" count="19" type="cond" truecount="2" falsecount="0"/>
         <line num="23" count="5" type="stmt"/>
         <line num="25" count="5" type="stmt"/>
         <line num="32" count="14" type="stmt"/>
-        <line num="280" count="6" type="stmt"/>
-        <line num="305" count="6" type="stmt"/>
-        <line num="313" count="6" type="stmt"/>
-        <line num="329" count="6" type="stmt"/>
-        <line num="336" count="6" type="stmt"/>
-        <line num="348" count="6" type="stmt"/>
-        <line num="366" count="6" type="stmt"/>
+        <line num="280" count="11" type="stmt"/>
+        <line num="305" count="11" type="stmt"/>
+        <line num="313" count="11" type="stmt"/>
+        <line num="329" count="11" type="stmt"/>
+        <line num="336" count="11" type="stmt"/>
+        <line num="348" count="11" type="stmt"/>
+        <line num="366" count="11" type="stmt"/>
       </file>
     </package>
     <package name="helpdesk-pro.routes.v1">
       <metrics statements="19" coveredstatements="19" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
       <file name="index.js" path="F:\helpdesk-pro\routes\v1\index.js">
         <metrics statements="19" coveredstatements="19" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
-        <line num="6" count="6" type="stmt"/>
-        <line num="7" count="6" type="stmt"/>
-        <line num="8" count="6" type="stmt"/>
-        <line num="9" count="6" type="stmt"/>
-        <line num="10" count="6" type="stmt"/>
-        <line num="11" count="6" type="stmt"/>
-        <line num="12" count="6" type="stmt"/>
-        <line num="13" count="6" type="stmt"/>
-        <line num="16" count="6" type="stmt"/>
-        <line num="17" count="6" type="stmt"/>
-        <line num="18" count="6" type="stmt"/>
-        <line num="19" count="6" type="stmt"/>
-        <line num="20" count="6" type="stmt"/>
-        <line num="21" count="6" type="stmt"/>
-        <line num="22" count="6" type="stmt"/>
-        <line num="23" count="6" type="stmt"/>
-        <line num="25" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="3" count="11" type="stmt"/>
+        <line num="6" count="11" type="stmt"/>
+        <line num="7" count="11" type="stmt"/>
+        <line num="8" count="11" type="stmt"/>
+        <line num="9" count="11" type="stmt"/>
+        <line num="10" count="11" type="stmt"/>
+        <line num="11" count="11" type="stmt"/>
+        <line num="12" count="11" type="stmt"/>
+        <line num="13" count="11" type="stmt"/>
+        <line num="16" count="11" type="stmt"/>
+        <line num="17" count="11" type="stmt"/>
+        <line num="18" count="11" type="stmt"/>
+        <line num="19" count="11" type="stmt"/>
+        <line num="20" count="11" type="stmt"/>
+        <line num="21" count="11" type="stmt"/>
+        <line num="22" count="11" type="stmt"/>
+        <line num="23" count="11" type="stmt"/>
+        <line num="25" count="11" type="stmt"/>
       </file>
     </package>
     <package name="helpdesk-pro.services">
-      <metrics statements="94" coveredstatements="80" conditionals="62" coveredconditionals="46" methods="15" coveredmethods="11"/>
+      <metrics statements="94" coveredstatements="94" conditionals="62" coveredconditionals="60" methods="15" coveredmethods="15"/>
       <file name="healthService.js" path="F:\helpdesk-pro\services\healthService.js">
-        <metrics statements="20" coveredstatements="7" conditionals="13" coveredconditionals="0" methods="4" coveredmethods="0"/>
-        <line num="1" count="5" type="stmt"/>
-        <line num="2" count="5" type="stmt"/>
-        <line num="4" count="5" type="stmt"/>
-        <line num="5" count="0" type="stmt"/>
-        <line num="12" count="5" type="stmt"/>
-        <line num="13" count="0" type="stmt"/>
-        <line num="14" count="0" type="stmt"/>
-        <line num="16" count="0" type="stmt"/>
-        <line num="21" count="0" type="stmt"/>
-        <line num="28" count="5" type="stmt"/>
-        <line num="29" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="30" count="0" type="stmt"/>
-        <line num="35" count="0" type="stmt"/>
-        <line num="40" count="5" type="stmt"/>
-        <line num="41" count="0" type="stmt"/>
-        <line num="42" count="0" type="stmt"/>
-        <line num="43" count="0" type="stmt"/>
-        <line num="46" count="0" type="cond" truecount="0" falsecount="3"/>
-        <line num="50" count="0" type="stmt"/>
-        <line num="62" count="5" type="stmt"/>
+        <metrics statements="20" coveredstatements="20" conditionals="13" coveredconditionals="13" methods="4" coveredmethods="4"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="2" count="11" type="stmt"/>
+        <line num="4" count="11" type="stmt"/>
+        <line num="5" count="8" type="stmt"/>
+        <line num="12" count="11" type="stmt"/>
+        <line num="13" count="8" type="stmt"/>
+        <line num="14" count="8" type="stmt"/>
+        <line num="16" count="7" type="stmt"/>
+        <line num="21" count="1" type="stmt"/>
+        <line num="28" count="11" type="stmt"/>
+        <line num="29" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="30" count="3" type="stmt"/>
+        <line num="35" count="5" type="stmt"/>
+        <line num="40" count="11" type="stmt"/>
+        <line num="41" count="8" type="stmt"/>
+        <line num="42" count="8" type="stmt"/>
+        <line num="43" count="8" type="stmt"/>
+        <line num="46" count="8" type="cond" truecount="3" falsecount="0"/>
+        <line num="50" count="8" type="stmt"/>
+        <line num="62" count="11" type="stmt"/>
       </file>
       <file name="monitoringService.js" path="F:\helpdesk-pro\services\monitoringService.js">
-        <metrics statements="65" coveredstatements="64" conditionals="43" coveredconditionals="40" methods="10" coveredmethods="10"/>
-        <line num="1" count="14" type="stmt"/>
-        <line num="11" count="14" type="stmt"/>
-        <line num="13" count="14" type="stmt"/>
-        <line num="16" count="100" type="stmt"/>
-        <line num="17" count="100" type="stmt"/>
-        <line num="19" count="100" type="cond" truecount="4" falsecount="0"/>
-        <line num="20" count="63" type="stmt"/>
-        <line num="21" count="37" type="cond" truecount="4" falsecount="0"/>
+        <metrics statements="65" coveredstatements="65" conditionals="43" coveredconditionals="41" methods="10" coveredmethods="10"/>
+        <line num="1" count="20" type="stmt"/>
+        <line num="11" count="20" type="stmt"/>
+        <line num="13" count="20" type="stmt"/>
+        <line num="16" count="103" type="stmt"/>
+        <line num="17" count="103" type="stmt"/>
+        <line num="19" count="103" type="cond" truecount="4" falsecount="0"/>
+        <line num="20" count="64" type="stmt"/>
+        <line num="21" count="39" type="cond" truecount="4" falsecount="0"/>
         <line num="22" count="34" type="stmt"/>
-        <line num="23" count="3" type="cond" truecount="1" falsecount="1"/>
-        <line num="24" count="3" type="stmt"/>
-        <line num="27" count="100" type="cond" truecount="2" falsecount="0"/>
+        <line num="23" count="5" type="cond" truecount="1" falsecount="1"/>
+        <line num="24" count="5" type="stmt"/>
+        <line num="27" count="103" type="cond" truecount="2" falsecount="0"/>
         <line num="28" count="3" type="stmt"/>
-        <line num="32" count="100" type="stmt"/>
-        <line num="34" count="100" type="cond" truecount="2" falsecount="0"/>
-        <line num="35" count="34" type="stmt"/>
-        <line num="47" count="100" type="stmt"/>
-        <line num="50" count="100" type="stmt"/>
-        <line num="51" count="100" type="stmt"/>
-        <line num="53" count="100" type="cond" truecount="4" falsecount="0"/>
-        <line num="54" count="63" type="stmt"/>
-        <line num="55" count="37" type="cond" truecount="4" falsecount="0"/>
+        <line num="32" count="103" type="stmt"/>
+        <line num="34" count="103" type="cond" truecount="2" falsecount="0"/>
+        <line num="35" count="37" type="stmt"/>
+        <line num="47" count="103" type="stmt"/>
+        <line num="50" count="103" type="stmt"/>
+        <line num="51" count="103" type="stmt"/>
+        <line num="53" count="103" type="cond" truecount="4" falsecount="0"/>
+        <line num="54" count="64" type="stmt"/>
+        <line num="55" count="39" type="cond" truecount="4" falsecount="0"/>
         <line num="56" count="34" type="stmt"/>
-        <line num="57" count="3" type="cond" truecount="1" falsecount="1"/>
-        <line num="58" count="3" type="stmt"/>
-        <line num="61" count="100" type="cond" truecount="2" falsecount="0"/>
+        <line num="57" count="5" type="cond" truecount="1" falsecount="1"/>
+        <line num="58" count="5" type="stmt"/>
+        <line num="61" count="103" type="cond" truecount="2" falsecount="0"/>
         <line num="62" count="3" type="stmt"/>
-        <line num="67" count="14" type="stmt"/>
-        <line num="69" count="8" type="cond" truecount="2" falsecount="0"/>
-        <line num="73" count="8" type="stmt"/>
-        <line num="79" count="14" type="stmt"/>
-        <line num="80" count="6" type="stmt"/>
-        <line num="83" count="6" type="stmt"/>
-        <line num="85" count="6" type="stmt"/>
-        <line num="86" count="24" type="cond" truecount="2" falsecount="0"/>
-        <line num="91" count="6" type="stmt"/>
-        <line num="105" count="14" type="stmt"/>
-        <line num="106" count="47" type="stmt"/>
-        <line num="117" count="14" type="stmt"/>
-        <line num="118" count="5" type="stmt"/>
-        <line num="119" count="5" type="stmt"/>
-        <line num="120" count="5" type="stmt"/>
-        <line num="121" count="5" type="stmt"/>
-        <line num="123" count="5" type="stmt"/>
-        <line num="125" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="67" count="20" type="stmt"/>
+        <line num="69" count="9" type="cond" truecount="2" falsecount="0"/>
+        <line num="73" count="9" type="stmt"/>
+        <line num="79" count="20" type="stmt"/>
+        <line num="80" count="7" type="stmt"/>
+        <line num="83" count="7" type="stmt"/>
+        <line num="85" count="7" type="stmt"/>
+        <line num="86" count="28" type="cond" truecount="2" falsecount="0"/>
+        <line num="91" count="7" type="stmt"/>
+        <line num="105" count="20" type="stmt"/>
+        <line num="106" count="49" type="stmt"/>
+        <line num="117" count="20" type="stmt"/>
+        <line num="118" count="6" type="stmt"/>
+        <line num="119" count="6" type="stmt"/>
+        <line num="120" count="6" type="stmt"/>
+        <line num="121" count="6" type="stmt"/>
+        <line num="123" count="6" type="stmt"/>
+        <line num="125" count="6" type="cond" truecount="2" falsecount="0"/>
         <line num="126" count="1" type="stmt"/>
-        <line num="128" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="128" count="5" type="cond" truecount="2" falsecount="0"/>
         <line num="129" count="3" type="stmt"/>
-        <line num="131" count="1" type="stmt"/>
-        <line num="134" count="4" type="cond" truecount="1" falsecount="1"/>
-        <line num="135" count="0" type="stmt"/>
+        <line num="131" count="2" type="stmt"/>
+        <line num="134" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="135" count="1" type="stmt"/>
         <line num="137" count="4" type="stmt"/>
-        <line num="140" count="4" type="cond" truecount="2" falsecount="0"/>
-        <line num="141" count="1" type="stmt"/>
+        <line num="140" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="141" count="2" type="stmt"/>
         <line num="143" count="3" type="stmt"/>
-        <line num="148" count="5" type="cond" truecount="5" falsecount="0"/>
-        <line num="154" count="5" type="stmt"/>
-        <line num="172" count="14" type="stmt"/>
-        <line num="173" count="8" type="stmt"/>
-        <line num="176" count="8" type="stmt"/>
+        <line num="148" count="6" type="cond" truecount="5" falsecount="0"/>
+        <line num="154" count="6" type="stmt"/>
+        <line num="172" count="20" type="stmt"/>
+        <line num="173" count="9" type="stmt"/>
+        <line num="176" count="9" type="stmt"/>
         <line num="177" count="24" type="stmt"/>
-        <line num="181" count="8" type="stmt"/>
-        <line num="182" count="19" type="stmt"/>
-        <line num="185" count="8" type="stmt"/>
-        <line num="192" count="14" type="stmt"/>
+        <line num="181" count="9" type="stmt"/>
+        <line num="182" count="25" type="stmt"/>
+        <line num="185" count="9" type="stmt"/>
+        <line num="192" count="20" type="stmt"/>
       </file>
       <file name="notificationService.js" path="F:\helpdesk-pro\services\notificationService.js">
         <metrics statements="9" coveredstatements="9" conditionals="6" coveredconditionals="6" methods="1" coveredmethods="1"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="3" count="11" type="stmt"/>
         <line num="10" count="5" type="stmt"/>
         <line num="11" count="5" type="stmt"/>
         <line num="28" count="4" type="stmt"/>
         <line num="30" count="4" type="stmt"/>
         <line num="33" count="1" type="stmt"/>
         <line num="38" count="1" type="stmt"/>
-        <line num="42" count="6" type="stmt"/>
+        <line num="42" count="11" type="stmt"/>
       </file>
     </package>
     <package name="helpdesk-pro.sockets">
-      <metrics statements="48" coveredstatements="25" conditionals="23" coveredconditionals="5" methods="6" coveredmethods="4"/>
+      <metrics statements="48" coveredstatements="48" conditionals="23" coveredconditionals="23" methods="6" coveredmethods="6"/>
       <file name="socketHandler.js" path="F:\helpdesk-pro\sockets\socketHandler.js">
-        <metrics statements="48" coveredstatements="25" conditionals="23" coveredconditionals="5" methods="6" coveredmethods="4"/>
-        <line num="1" count="1" type="stmt"/>
-        <line num="2" count="1" type="stmt"/>
-        <line num="4" count="1" type="stmt"/>
-        <line num="5" count="1" type="stmt"/>
-        <line num="8" count="1" type="stmt"/>
-        <line num="10" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="11" count="0" type="stmt"/>
-        <line num="14" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="18" count="0" type="stmt"/>
-        <line num="21" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="26" count="0" type="stmt"/>
-        <line num="29" count="0" type="stmt"/>
-        <line num="32" count="1" type="stmt"/>
-        <line num="35" count="1" type="stmt"/>
-        <line num="36" count="5" type="stmt"/>
-        <line num="37" count="5" type="stmt"/>
-        <line num="39" count="5" type="cond" truecount="2" falsecount="0"/>
-        <line num="40" count="1" type="stmt"/>
-        <line num="43" count="4" type="stmt"/>
-        <line num="48" count="4" type="stmt"/>
-        <line num="51" count="4" type="cond" truecount="3" falsecount="1"/>
-        <line num="52" count="0" type="stmt"/>
-        <line num="55" count="4" type="stmt"/>
-        <line num="57" count="4" type="stmt"/>
-        <line num="60" count="0" type="stmt"/>
-        <line num="65" count="1" type="stmt"/>
-        <line num="67" count="4" type="stmt"/>
-        <line num="69" count="4" type="stmt"/>
-        <line num="71" count="4" type="stmt"/>
-        <line num="74" count="4" type="stmt"/>
-        <line num="79" count="4" type="stmt"/>
-        <line num="80" count="0" type="stmt"/>
-        <line num="81" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="82" count="0" type="stmt"/>
-        <line num="87" count="0" type="stmt"/>
-        <line num="89" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="90" count="0" type="stmt"/>
-        <line num="95" count="0" type="cond" truecount="0" falsecount="2"/>
-        <line num="96" count="0" type="stmt"/>
-        <line num="101" count="0" type="stmt"/>
-        <line num="103" count="0" type="stmt"/>
-        <line num="105" count="0" type="stmt"/>
-        <line num="111" count="0" type="stmt"/>
-        <line num="116" count="0" type="stmt"/>
-        <line num="118" count="0" type="stmt"/>
-        <line num="124" count="4" type="stmt"/>
-        <line num="125" count="4" type="stmt"/>
-        <line num="132" count="1" type="stmt"/>
+        <metrics statements="48" coveredstatements="48" conditionals="23" coveredconditionals="23" methods="6" coveredmethods="6"/>
+        <line num="1" count="2" type="stmt"/>
+        <line num="2" count="2" type="stmt"/>
+        <line num="4" count="2" type="stmt"/>
+        <line num="5" count="2" type="stmt"/>
+        <line num="8" count="2" type="stmt"/>
+        <line num="10" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="11" count="1" type="stmt"/>
+        <line num="14" count="4" type="cond" truecount="2" falsecount="0"/>
+        <line num="18" count="2" type="stmt"/>
+        <line num="21" count="2" type="cond" truecount="2" falsecount="0"/>
+        <line num="26" count="1" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="32" count="2" type="stmt"/>
+        <line num="35" count="15" type="stmt"/>
+        <line num="36" count="10" type="stmt"/>
+        <line num="37" count="10" type="stmt"/>
+        <line num="39" count="10" type="cond" truecount="2" falsecount="0"/>
+        <line num="40" count="2" type="stmt"/>
+        <line num="43" count="8" type="stmt"/>
+        <line num="48" count="7" type="stmt"/>
+        <line num="51" count="7" type="cond" truecount="4" falsecount="0"/>
+        <line num="52" count="2" type="stmt"/>
+        <line num="55" count="5" type="stmt"/>
+        <line num="57" count="5" type="stmt"/>
+        <line num="60" count="1" type="stmt"/>
+        <line num="65" count="15" type="stmt"/>
+        <line num="67" count="13" type="stmt"/>
+        <line num="69" count="13" type="stmt"/>
+        <line num="71" count="13" type="stmt"/>
+        <line num="74" count="13" type="stmt"/>
+        <line num="79" count="13" type="stmt"/>
+        <line num="80" count="8" type="stmt"/>
+        <line num="81" count="8" type="cond" truecount="2" falsecount="0"/>
+        <line num="82" count="1" type="stmt"/>
+        <line num="87" count="7" type="stmt"/>
+        <line num="89" count="6" type="cond" truecount="2" falsecount="0"/>
+        <line num="90" count="1" type="stmt"/>
+        <line num="95" count="5" type="cond" truecount="2" falsecount="0"/>
+        <line num="96" count="1" type="stmt"/>
+        <line num="101" count="4" type="stmt"/>
+        <line num="103" count="4" type="stmt"/>
+        <line num="105" count="3" type="stmt"/>
+        <line num="111" count="3" type="stmt"/>
+        <line num="116" count="2" type="stmt"/>
+        <line num="118" count="2" type="stmt"/>
+        <line num="124" count="13" type="stmt"/>
+        <line num="125" count="5" type="stmt"/>
+        <line num="132" count="2" type="stmt"/>
       </file>
     </package>
     <package name="helpdesk-pro.utils">
       <metrics statements="9" coveredstatements="9" conditionals="4" coveredconditionals="2" methods="1" coveredmethods="1"/>
       <file name="generateToken.js" path="F:\helpdesk-pro\utils\generateToken.js">
         <metrics statements="4" coveredstatements="4" conditionals="2" coveredconditionals="1" methods="1" coveredmethods="1"/>
-        <line num="1" count="6" type="stmt"/>
-        <line num="3" count="6" type="stmt"/>
+        <line num="1" count="11" type="stmt"/>
+        <line num="3" count="11" type="stmt"/>
         <line num="4" count="36" type="stmt"/>
-        <line num="11" count="6" type="stmt"/>
+        <line num="11" count="11" type="stmt"/>
       </file>
       <file name="logger.js" path="F:\helpdesk-pro\utils\logger.js">
         <metrics statements="5" coveredstatements="5" conditionals="2" coveredconditionals="1" methods="0" coveredmethods="0"/>
-        <line num="1" count="7" type="stmt"/>
-        <line num="2" count="7" type="stmt"/>
-        <line num="4" count="7" type="stmt"/>
-        <line num="6" count="7" type="stmt"/>
-        <line num="35" count="7" type="stmt"/>
+        <line num="1" count="12" type="stmt"/>
+        <line num="2" count="12" type="stmt"/>
+        <line num="4" count="12" type="stmt"/>
+        <line num="6" count="12" type="stmt"/>
+        <line num="35" count="12" type="stmt"/>
       </file>
     </package>
     <package name="helpdesk-pro.workers">
-      <metrics statements="25" coveredstatements="22" conditionals="8" coveredconditionals="6" methods="5" coveredmethods="2"/>
+      <metrics statements="25" coveredstatements="25" conditionals="8" coveredconditionals="6" methods="5" coveredmethods="5"/>
       <file name="notificationWorker.js" path="F:\helpdesk-pro\workers\notificationWorker.js">
-        <metrics statements="25" coveredstatements="22" conditionals="8" coveredconditionals="6" methods="5" coveredmethods="2"/>
+        <metrics statements="25" coveredstatements="25" conditionals="8" coveredconditionals="6" methods="5" coveredmethods="5"/>
         <line num="1" count="2" type="stmt"/>
         <line num="3" count="2" type="stmt"/>
         <line num="4" count="2" type="stmt"/>
         <line num="6" count="2" type="stmt"/>
-        <line num="8" count="10" type="stmt"/>
+        <line num="8" count="14" type="stmt"/>
         <line num="12" count="9" type="stmt"/>
         <line num="22" count="9" type="stmt"/>
         <line num="26" count="9" type="stmt"/>
@@ -884,14 +884,14 @@
         <line num="49" count="6" type="stmt"/>
         <line num="54" count="8" type="stmt"/>
         <line num="59" count="8" type="stmt"/>
-        <line num="75" count="10" type="stmt"/>
-        <line num="76" count="0" type="stmt"/>
-        <line num="81" count="10" type="stmt"/>
-        <line num="82" count="0" type="stmt"/>
-        <line num="91" count="10" type="stmt"/>
-        <line num="92" count="0" type="stmt"/>
-        <line num="98" count="10" type="stmt"/>
-        <line num="100" count="10" type="stmt"/>
+        <line num="75" count="14" type="stmt"/>
+        <line num="76" count="1" type="stmt"/>
+        <line num="81" count="14" type="stmt"/>
+        <line num="82" count="2" type="stmt"/>
+        <line num="91" count="14" type="stmt"/>
+        <line num="92" count="1" type="stmt"/>
+        <line num="98" count="14" type="stmt"/>
+        <line num="100" count="14" type="stmt"/>
         <line num="103" count="2" type="stmt"/>
       </file>
     </package>

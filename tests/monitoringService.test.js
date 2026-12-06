@@ -130,5 +130,24 @@ test("should handle dashboard when no API traffic exists", () => {
     expect(dashboard.performanceReport.slowestEndpoints)
         .toHaveLength(0);
 });
+    // Test 9: High average response time
+test("should report high average response time", () => {
+    monitoringService.recordRequest(
+        "GET",
+        "/slow-api",
+        200,
+        2000
+    );
+
+    const dashboard = monitoringService.getDashboardSummary();
+
+    expect(dashboard.overview.averageResponseTime).toBe(2000);
+
+    expect(dashboard.insights).toContain(
+        "Average response time is high. Optimize slow API operations."
+    );
+
+    expect(dashboard.healthStatus).toBe("Warning");
+});
 
 });

@@ -4,6 +4,7 @@ require("dotenv").config();
 const mongoose = require("mongoose");
 const User = require("../models/User");
 const Notification = require("../models/Notification");
+const logger = require("../utils/logger");
 
 // Store mocked BullMQ worker instances
 const mockWorkerInstances = [];
@@ -244,6 +245,130 @@ describe("Notification Worker Tests", () => {
 
         // Notification should be emitted only once
         expect(emit).toHaveBeenCalledTimes(1);
+    });
+        // 6. Test completed event
+    test("Should log when a notification job completes", () => {
+        const io = {
+            to: jest.fn()
+        };
+
+        createNotificationWorker(io);
+
+        const worker = mockWorkerInstances[0];
+
+        const completedHandler = worker.on.mock.calls
+            .find(call => call[0] === "completed")[1];
+
+        const job = {
+            id: "job-205"
+        };
+
+        const loggerSpy = jest.spyOn(logger, "info");
+
+        completedHandler(job);
+
+        expect(loggerSpy).toHaveBeenCalledWith(
+            "Notification job completed",
+            { jobId: "job-205" }
+        );
+    });
+
+    // 7. Test failed event
+    test("Should log when a notification job fails", () => {
+        const io = {
+            to: jest.fn()
+        };
+
+        createNotificationWorker(io);
+
+        const worker = mockWorkerInstances[0];
+
+        const failedHandler = worker.on.mock.calls
+            .find(call => call[0] === "failed")[1];
+
+        const job = {
+            id: "job-206",
+            attemptsMade: 2,
+            opts: {
+                attempts: 3
+            }
+        };
+
+        const error = new Error("Notification processing failed");
+
+        const loggerSpy = jest.spyOn(logger, "error");
+
+        failedHandler(job, error);
+
+        expect(loggerSpy).toHaveBeenCalledWith(
+            "Notification job failed",
+            {
+                jobId: "job-206",
+                attemptsMade: 2,
+                maxAttempts: 3,
+                message: error.message,
+                stack: error.stack
+            }
+        );
+    });
+
+    // 8. Test failed event without job details
+    test("Should handle failed event when job is undefined", () => {
+        const io = {
+            to: jest.fn()
+        };
+
+        createNotificationWorker(io);
+
+        const worker = mockWorkerInstances[0];
+
+        const failedHandler = worker.on.mock.calls
+            .find(call => call[0] === "failed")[1];
+
+        const error = new Error("Unknown job failure");
+
+        const loggerSpy = jest.spyOn(logger, "error");
+
+        failedHandler(undefined, error);
+
+        expect(loggerSpy).toHaveBeenCalledWith(
+            "Notification job failed",
+            {
+                jobId: undefined,
+                attemptsMade: undefined,
+                maxAttempts: undefined,
+                message: error.message,
+                stack: error.stack
+            }
+        );
+    });
+
+    // 9. Test worker error event
+    test("Should log notification worker errors", () => {
+        const io = {
+            to: jest.fn()
+        };
+
+        createNotificationWorker(io);
+
+        const worker = mockWorkerInstances[0];
+
+        const errorHandler = worker.on.mock.calls
+            .find(call => call[0] === "error")[1];
+
+        const error = new Error("Redis connection failed");
+
+        const loggerSpy = jest.spyOn(logger, "error");
+
+        errorHandler(error);
+
+        expect(loggerSpy).toHaveBeenCalledWith(
+            "Notification worker error",
+            {
+                message: error.message,
+                stack: error.stack
+            }
+        );
     });
 
 });
