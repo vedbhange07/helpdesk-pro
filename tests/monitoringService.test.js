@@ -112,5 +112,23 @@ describe("Monitoring Service Tests", () => {
         expect(dashboard.errorAnalysis.overallErrorRate).toBe(50);
         expect(dashboard.overview.slowRequests).toBe(1);
     });
+    // Test 8: Empty dashboard
+test("should handle dashboard when no API traffic exists", () => {
+    const dashboard = monitoringService.getDashboardSummary();
+
+    expect(dashboard.overview.totalRequests).toBe(0);
+    expect(dashboard.overview.totalErrors).toBe(0);
+    expect(dashboard.healthStatus).toBe("Healthy");
+
+    expect(dashboard.insights).toContain(
+        "No API traffic recorded yet."
+    );
+
+    expect(dashboard.performanceReport.mostAccessedEndpoints)
+        .toHaveLength(0);
+
+    expect(dashboard.performanceReport.slowestEndpoints)
+        .toHaveLength(0);
+});
 
 });
