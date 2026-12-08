@@ -47,6 +47,7 @@ let httpServer;
 let ioServer;
 let client;
 let redisConnection;
+let notificationQueue;
 let recipient;
 let recipientToken;
 let worker;
@@ -133,12 +134,17 @@ afterAll(async () => {
         });
     }
 
+    if (notificationQueue) {
+        await notificationQueue.close();
+        notificationQueue = null;
+    }
+
     await mongoose.disconnect();
+
     if (redisConnection) {
         redisConnection.disconnect();
     }
 });
-
 describe("Notification End-to-End Integration Tests", () => {
 
     // 1. Authenticate a real Socket.IO client
@@ -277,6 +283,7 @@ describe("Notification End-to-End Integration Tests", () => {
         });
 
         const app = require("../app");
+        notificationQueue = require("../queues/notificationQueue");
         redisConnection = require("../config/redis");
         const request = require("supertest");
 

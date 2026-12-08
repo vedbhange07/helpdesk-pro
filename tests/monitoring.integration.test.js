@@ -1,4 +1,4 @@
-
+﻿
 require("dotenv").config();
 
 const request = require("supertest");
@@ -7,6 +7,7 @@ const bcrypt = require("bcryptjs");
 
 const app = require("../app");
 const redisConnection = require("../config/redis");
+const notificationQueue = require("../queues/notificationQueue");
 const User = require("../models/User");
 const generateToken = require("../utils/generateToken");
 
@@ -93,11 +94,10 @@ afterAll(async () => {
         await User.deleteMany({
             email: { $in: testEmails }
         });
-
         await mongoose.disconnect();
-    }
+}
+        await notificationQueue.close();
         redisConnection.disconnect();
-
 });
 
 describe("Monitoring API Integration Tests", () => {

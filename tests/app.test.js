@@ -4,6 +4,7 @@ describe("App middleware tests", () => {
     let app;
     let monitoringService;
     let redisConnection;
+    let notificationQueue;
 
     beforeEach(() => {
         jest.resetModules();
@@ -12,10 +13,16 @@ describe("App middleware tests", () => {
 
         monitoringService = require("../services/monitoringService");
         app = require("../app");
+        notificationQueue = require("../queues/notificationQueue");
         redisConnection = require("../config/redis");
     });
 
-    afterEach(() => {
+    afterEach(async () => {
+    if (notificationQueue) {
+        await notificationQueue.close();
+        notificationQueue = null;
+    }
+
     if (redisConnection) {
         redisConnection.disconnect();
         redisConnection = null;

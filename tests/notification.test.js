@@ -6,6 +6,7 @@ const mongoose = require("mongoose");
 
 const app = require("../app");
 const redisConnection = require("../config/redis");
+const notificationQueue = require("../queues/notificationQueue");
 const User = require("../models/User");
 const Notification = require("../models/Notification");
 const generateToken = require("../utils/generateToken");
@@ -78,6 +79,7 @@ afterEach(async () => {
 });
 
 afterAll(async () => {
+    await notificationQueue.close();
     await mongoose.disconnect();
     redisConnection.disconnect();
 });

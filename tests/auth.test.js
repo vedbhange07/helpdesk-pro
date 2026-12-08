@@ -6,6 +6,7 @@ const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 const app = require("../app");
 const redisConnection = require("../config/redis");
+const notificationQueue = require("../queues/notificationQueue");
 const User = require("../models/User");
 
 jest.setTimeout(30000);
@@ -48,10 +49,10 @@ afterEach(async () => {
 });
 
 afterAll(async () => {
+    await notificationQueue.close();
     await mongoose.disconnect();
     redisConnection.disconnect();
 });
-
 describe("Authentication API Tests", () => {
 
     // 1. Register a new user

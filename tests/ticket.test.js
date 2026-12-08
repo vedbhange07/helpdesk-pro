@@ -7,6 +7,7 @@ const request = require("supertest");
 const mongoose = require("mongoose");
 const app = require("../app");
 const redisConnection = require("../config/redis");
+const notificationQueue = require("../queues/notificationQueue");
 const createNotification = require("../services/notificationService");
 
 const User = require("../models/User");
@@ -104,7 +105,7 @@ afterAll(async () => {
                 ]
             }
         });
-
+        await notificationQueue.close();
         await mongoose.disconnect();
     }
     redisConnection.disconnect();

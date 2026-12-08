@@ -14,6 +14,11 @@ jest.mock("../services/healthService", () => ({
 }));
 
 const app = require("../app");
+const notificationQueue = require("../queues/notificationQueue");
+
+afterAll(async () => {
+    await notificationQueue.close();
+});
 
 describe("API Security Tests", () => {
 
