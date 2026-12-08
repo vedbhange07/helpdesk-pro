@@ -3,6 +3,7 @@ const request = require("supertest");
 describe("App middleware tests", () => {
     let app;
     let monitoringService;
+    let redisConnection;
 
     beforeEach(() => {
         jest.resetModules();
@@ -11,11 +12,17 @@ describe("App middleware tests", () => {
 
         monitoringService = require("../services/monitoringService");
         app = require("../app");
+        redisConnection = require("../config/redis");
     });
 
     afterEach(() => {
-        delete process.env.CLIENT_URL;
-    });
+    if (redisConnection) {
+        redisConnection.disconnect();
+        redisConnection = null;
+    }
+
+    delete process.env.CLIENT_URL;
+});
 
     test("should allow requests from an allowed CORS origin", async () => {
         const response = await request(app)
