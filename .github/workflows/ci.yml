@@ -60,3 +60,27 @@ jobs:
 
       - name: Run tests with coverage and open handle detection
         run: npm test -- --coverage --detectOpenHandles
+  build-image:
+    name: Build Docker Image
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose configuration
+        run: docker compose config --quiet
+        env:
+          JWT_SECRET: ci-only-secret-do-not-use-in-production-123456789
+          CLIENT_URL: http://localhost:3000
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build HelpDesk Pro Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: helpdesk-pro:ci
