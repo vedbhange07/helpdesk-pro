@@ -6,6 +6,7 @@ const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 
 const app = require("../app");
+const redisConnection = require("../config/redis");
 const User = require("../models/User");
 const generateToken = require("../utils/generateToken");
 
@@ -95,6 +96,8 @@ afterAll(async () => {
 
         await mongoose.disconnect();
     }
+        redisConnection.disconnect();
+
 });
 
 describe("Monitoring API Integration Tests", () => {

@@ -5,6 +5,7 @@ const request = require("supertest");
 const mongoose = require("mongoose");
 
 const app = require("../app");
+const redisConnection = require("../config/redis");
 const User = require("../models/User");
 const Notification = require("../models/Notification");
 const generateToken = require("../utils/generateToken");
@@ -78,8 +79,8 @@ afterEach(async () => {
 
 afterAll(async () => {
     await mongoose.disconnect();
+    redisConnection.disconnect();
 });
-
 describe("Notification API Tests", () => {
 
     // 1. Reject requests without authentication

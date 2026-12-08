@@ -46,6 +46,7 @@ jest.setTimeout(30000);
 let httpServer;
 let ioServer;
 let client;
+let redisConnection;
 let recipient;
 let recipientToken;
 let worker;
@@ -133,6 +134,9 @@ afterAll(async () => {
     }
 
     await mongoose.disconnect();
+    if (redisConnection) {
+        redisConnection.disconnect();
+    }
 });
 
 describe("Notification End-to-End Integration Tests", () => {
@@ -273,6 +277,7 @@ describe("Notification End-to-End Integration Tests", () => {
         });
 
         const app = require("../app");
+        redisConnection = require("../config/redis");
         const request = require("supertest");
 
         const response = await request(app)

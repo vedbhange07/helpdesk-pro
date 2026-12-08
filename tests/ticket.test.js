@@ -6,6 +6,7 @@ require("dotenv").config();
 const request = require("supertest");
 const mongoose = require("mongoose");
 const app = require("../app");
+const redisConnection = require("../config/redis");
 const createNotification = require("../services/notificationService");
 
 const User = require("../models/User");
@@ -106,6 +107,7 @@ afterAll(async () => {
 
         await mongoose.disconnect();
     }
+    redisConnection.disconnect();
 });
 
 describe("Ticket API Tests", () => {
