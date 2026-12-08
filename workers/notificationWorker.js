@@ -1,19 +1,20 @@
+
 const { Worker } = require("bullmq");
+const redisOptions = require("../config/redisOptions");
 
 const Notification = require("../models/Notification");
 const logger = require("../utils/logger");
 
 const createNotificationWorker = (io) => {
-
     const worker = new Worker(
         "notificationQueue",
-
         async (job) => {
             logger.info("Processing notification job", {
-            jobId: job.id,
-            attemptsMade: job.attemptsMade
-        });
-                    const {
+                jobId: job.id,
+                attemptsMade: job.attemptsMade
+            });
+
+            const {
                 recipient,
                 sender,
                 ticket,
@@ -24,26 +25,25 @@ const createNotificationWorker = (io) => {
             // Save notification in MongoDB
             // Prevent duplicate notification records during retries
             let notification = await Notification.findOne({
-            jobId: job.id
-        });
-
-        const isNewNotification = !notification;
-
-        if (isNewNotification) {
-            notification = await Notification.create({
-                jobId: job.id,
-                recipient,
-                sender,
-                ticket,
-                type,
-                message
+                jobId: job.id
             });
-        }
+
+            const isNewNotification = !notification;
+
+            if (isNewNotification) {
+                notification = await Notification.create({
+                    jobId: job.id,
+                    recipient,
+                    sender,
+                    ticket,
+                    type,
+                    message
+                });
+            }
 
             // Populate sender details
             await notification.populate("sender", "name email");
 
-            // Send real-time notification
             // Send real-time notification only when newly created
             if (isNewNotification) {
                 io.to(`user:${recipient}`).emit(
@@ -51,31 +51,27 @@ const createNotificationWorker = (io) => {
                     notification
                 );
             }
-                        logger.info("Notification processed successfully", {
-            jobId: job.id,
-            notificationId: notification._id.toString()
-        });
+
+            logger.info("Notification processed successfully", {
+                jobId: job.id,
+                notificationId: notification._id.toString()
+            });
 
             return {
                 success: true,
                 notificationId: notification._id.toString()
             };
         },
-
         {
-            connection: {
-                host: process.env.REDIS_HOST || "127.0.0.1",
-                port: Number(process.env.REDIS_PORT) || 6379,
-                maxRetriesPerRequest: null
-            },
+            connection: redisOptions,
             concurrency: 5
         }
     );
 
     worker.on("completed", (job) => {
-    logger.info("Notification job completed", {
-        jobId: job.id
-    });
+        logger.info("Notification job completed", {
+            jobId: job.id
+        });
     });
 
     worker.on("failed", (job, error) => {

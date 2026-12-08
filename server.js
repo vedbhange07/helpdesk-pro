@@ -21,11 +21,28 @@ let isShuttingDown = false;
 // Create HTTP server
 const server = http.createServer(app);
 
-// Create Socket.IO server
+// Configure allowed frontend origins
+const allowedOrigins = process.env.CLIENT_URL
+    ? process.env.CLIENT_URL.split(",").map(origin => origin.trim())
+    : [];
+
+// Create Socket.IO server with restricted CORS
 const io = new Server(server, {
     cors: {
-        origin: "*",
-        methods: ["GET", "POST"]
+        origin: (origin, callback) => {
+            // Allow requests without an Origin header
+            if (!origin) {
+                return callback(null, true);
+            }
+
+            if (allowedOrigins.includes(origin)) {
+                return callback(null, true);
+            }
+
+            return callback(new Error("Not allowed by CORS"));
+        },
+        methods: ["GET", "POST"],
+        credentials: true
     }
 });
 

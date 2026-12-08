@@ -22,7 +22,19 @@ const envSchema = Joi.object({
         .default("127.0.0.1"),
 
     REDIS_PORT: Joi.number()
+        .port()
         .default(6379),
+
+    REDIS_USERNAME: Joi.string()
+        .allow("")
+        .optional(),
+
+    REDIS_PASSWORD: Joi.string()
+        .allow("")
+        .optional(),
+
+    REDIS_TLS: Joi.boolean()
+        .default(false),
 
     TEST_MONGO_URI: Joi.string()
         .when("NODE_ENV", {
@@ -32,8 +44,20 @@ const envSchema = Joi.object({
         }),
 
     CLIENT_URL: Joi.string()
-        .uri()
         .required()
+        .custom((value, helpers) => {
+            const origins = value.split(",").map(origin => origin.trim());
+
+            const invalidOrigin = origins.some(origin => {
+                return !origin || Joi.string().uri().validate(origin).error;
+            });
+
+            if (invalidOrigin) {
+                return helpers.error("string.uri");
+            }
+
+            return value;
+        })
 
 }).unknown(true);
 

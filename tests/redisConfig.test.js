@@ -1,3 +1,4 @@
+
 const mockRedisInstance = {
     on: jest.fn()
 };
@@ -14,19 +15,20 @@ jest.mock("../utils/logger", () => ({
 
 let IORedis;
 let logger;
+
 describe("Redis Configuration Tests", () => {
     let redisConnection;
 
     beforeEach(() => {
-    jest.clearAllMocks();
-    jest.resetModules();
+        jest.clearAllMocks();
+        jest.resetModules();
 
-    IORedis = require("ioredis");
-    logger = require("../utils/logger");
+        IORedis = require("ioredis");
+        logger = require("../utils/logger");
 
-    delete process.env.REDIS_HOST;
-    delete process.env.REDIS_PORT;
-});
+        delete process.env.REDIS_HOST;
+        delete process.env.REDIS_PORT;
+    });
 
     afterEach(() => {
         delete process.env.REDIS_HOST;
@@ -36,11 +38,14 @@ describe("Redis Configuration Tests", () => {
     test("Should create Redis connection with default settings", () => {
         redisConnection = require("../config/redis");
 
-        expect(IORedis).toHaveBeenCalledWith({
-            host: "127.0.0.1",
-            port: 6379,
-            maxRetriesPerRequest: null
-        });
+        expect(IORedis).toHaveBeenCalledWith(
+            expect.objectContaining({
+                host: "127.0.0.1",
+                port: 6379,
+                maxRetriesPerRequest: null,
+                retryStrategy: expect.any(Function)
+            })
+        );
 
         expect(redisConnection).toBe(mockRedisInstance);
     });
@@ -51,11 +56,14 @@ describe("Redis Configuration Tests", () => {
 
         redisConnection = require("../config/redis");
 
-        expect(IORedis).toHaveBeenCalledWith({
-            host: "redis.example.com",
-            port: 6380,
-            maxRetriesPerRequest: null
-        });
+        expect(IORedis).toHaveBeenCalledWith(
+            expect.objectContaining({
+                host: "redis.example.com",
+                port: 6380,
+                maxRetriesPerRequest: null,
+                retryStrategy: expect.any(Function)
+            })
+        );
     });
 
     test("Should register all Redis event handlers", () => {
