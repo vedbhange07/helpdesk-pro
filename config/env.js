@@ -43,7 +43,7 @@ const envSchema = Joi.object({
             otherwise: Joi.optional()
         }),
 
-    CLIENT_URL: Joi.string()
+        CLIENT_URL: Joi.string()
         .required()
         .custom((value, helpers) => {
             const origins = value.split(",").map(origin => origin.trim());
@@ -57,7 +57,11 @@ const envSchema = Joi.object({
             }
 
             return value;
-        })
+        }),
+
+    SWAGGER_SERVER_URL: Joi.string()
+        .uri({ scheme: ["http", "https"] })
+        .default("http://localhost:5000")
 
 }).unknown(true);
 
