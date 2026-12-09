@@ -45,7 +45,7 @@ describe("App middleware tests", () => {
             .get("/api/health")
             .set("Origin", "http://blocked-example.com");
 
-        expect(response.status).toBe(500);
+        expect(response.status).toBe(403);
     });
 
     test("should not record Swagger documentation requests in monitoring", async () => {
