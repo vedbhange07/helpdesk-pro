@@ -66,7 +66,7 @@ const validateRequest = (req, res, next) => {
  *       409:
  *         description: Email already registered
  *       500:
- *     description: Internal server error
+ *         description: Internal server error
  */
 // Register API
 router.post(
@@ -161,7 +161,7 @@ router.post(
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/ProfileResponse'
- *       401:
+  *       401:
  *         description: Unauthorized - Invalid or missing token
  *       500:
  *         description: Internal server error
