@@ -174,6 +174,49 @@ When deploying to a hosting provider:
 
 The hosting environment must support persistent background workers and Socket.IO connections.
 
+### Production Environment Used by HelpDesk Pro
+
+The current production deployment uses the following services:
+
+- **Application hosting:** Render Web Service.
+- **Source repository:** GitHub, `main` branch.
+- **Database:** MongoDB Atlas, production database `helpdeskpro`.
+- **Redis:** Upstash Redis with TLS enabled.
+- **Application start command:** `npm start`.
+- **Health-check endpoint:** `/api/health`.
+
+#### Production environment variables
+
+Configure these variables in the Render Environment settings. Never commit their values or share credentials in documentation.
+
+- `NODE_ENV`
+- `MONGO_URI`
+- `REDIS_HOST`
+- `REDIS_PORT`
+- `REDIS_USERNAME`
+- `REDIS_PASSWORD`
+- `REDIS_TLS`
+- `JWT_SECRET`
+- `JWT_EXPIRES_IN`
+- `CLIENT_URL`
+- `SWAGGER_SERVER_URL`
+
+#### MongoDB Atlas network access
+
+- Allow the outbound IP ranges displayed for the deployed Render service.
+- Keep all required Render outbound ranges in the Atlas IP Access List.
+- Do not use `0.0.0.0/0` as a permanent network access rule.
+- If Render outbound ranges change, update the Atlas IP Access List and verify production connectivity before removing old entries.
+
+#### Production verification
+
+After deployment or network configuration changes:
+
+1. Check the Render deployment logs for errors.
+2. Open `/api/health` and verify MongoDB, Redis, and the notification worker are healthy.
+3. Confirm the API responds with HTTP `200 OK`.
+4. Never expose production credentials in logs, screenshots, source control, or documentation.
+
 ## 10. Health Verification
 
 Check:
