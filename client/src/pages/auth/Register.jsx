@@ -1,11 +1,81 @@
 
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Headset, Eye, EyeOff, Mail, Lock, User } from 'lucide-react'
+import { registerUser } from '../../services/authService'
 
 function Register() {
+  const navigate = useNavigate()
+
   const [showPassword, setShowPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+  const [success, setSuccess] = useState('')
+
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+  })
+
+  const handleChange = (event) => {
+    const { name, value } = event.target
+
+    setFormData((previousData) => ({
+      ...previousData,
+      [name]: value,
+    }))
+  }
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+
+    setError('')
+    setSuccess('')
+
+    const { name, email, password, confirmPassword } = formData
+
+    if (!name.trim() || !email.trim() || !password || !confirmPassword) {
+      setError('Please fill in all fields.')
+      return
+    }
+
+    if (password.length < 8 || password.length > 72) {
+      setError('Password must be between 8 and 72 characters.')
+      return
+    }
+
+    if (password !== confirmPassword) {
+      setError('Passwords do not match.')
+      return
+    }
+
+    try {
+      setLoading(true)
+
+      const response = await registerUser({
+        name: name.trim(),
+        email: email.trim(),
+        password,
+      })
+
+      setSuccess(response.message || 'Account created successfully!')
+
+      setTimeout(() => {
+        navigate('/login')
+      }, 1500)
+
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+        'Registration failed. Please try again.'
+      )
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
@@ -25,7 +95,19 @@ function Register() {
           </p>
         </div>
 
-        <form className="space-y-4">
+        {error && (
+          <div className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+
+        {success && (
+          <div className="mb-4 rounded-lg bg-green-50 p-3 text-sm text-green-700">
+            {success}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-4">
 
           <div>
             <label className="mb-2 block text-sm font-semibold text-slate-700">
@@ -37,6 +119,9 @@ function Register() {
 
               <input
                 type="text"
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
                 placeholder="Enter your full name"
                 className="w-full py-3 outline-none"
               />
@@ -53,6 +138,9 @@ function Register() {
 
               <input
                 type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
                 placeholder="Enter your email"
                 className="w-full py-3 outline-none"
               />
@@ -69,6 +157,9 @@ function Register() {
 
               <input
                 type={showPassword ? 'text' : 'password'}
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
                 placeholder="Create a password"
                 className="w-full py-3 outline-none"
               />
@@ -94,6 +185,9 @@ function Register() {
 
               <input
                 type={showConfirmPassword ? 'text' : 'password'}
+                name="confirmPassword"
+                value={formData.confirmPassword}
+                onChange={handleChange}
                 placeholder="Confirm your password"
                 className="w-full py-3 outline-none"
               />
@@ -111,9 +205,10 @@ function Register() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700"
+            disabled={loading}
+            className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Create Account
+            {loading ? 'Creating Account...' : 'Create Account'}
           </button>
 
         </form>
