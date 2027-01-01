@@ -1,11 +1,61 @@
 
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Headset, Eye, EyeOff, Mail, Lock } from 'lucide-react'
-
+import { useAuth } from '../../context/AuthContext'
 function Login() {
-  const [showPassword, setShowPassword] = useState(false)
+  const navigate = useNavigate()
+  const { login } = useAuth()
 
+  const [showPassword, setShowPassword] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  const [formData, setFormData] = useState({
+    email: '',
+    password: '',
+  })
+
+  const handleChange = (event) => {
+    const { name, value } = event.target
+
+    setFormData((previousData) => ({
+      ...previousData,
+      [name]: value,
+    }))
+  }
+
+  const handleSubmit = async (event) => {
+  event.preventDefault()
+  setError('')
+
+  const { email, password } = formData
+
+  if (!email.trim() || !password) {
+    setError('Please enter your email and password.')
+    return
+  }
+
+  try {
+    setLoading(true)
+
+    await login({
+      email: email.trim(),
+      password,
+    })
+
+    navigate('/')
+
+  } catch (err) {
+    setError(
+      err.response?.data?.message ||
+      err.message ||
+      'Login failed. Please try again.'
+    )
+  } finally {
+    setLoading(false)
+  }
+}
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-xl">
@@ -24,7 +74,13 @@ function Login() {
           </p>
         </div>
 
-        <form className="space-y-5">
+        {error && (
+          <div className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">
+            {error}
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit} className="space-y-5">
 
           <div>
             <label className="mb-2 block text-sm font-semibold text-slate-700">
@@ -36,6 +92,9 @@ function Login() {
 
               <input
                 type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
                 placeholder="Enter your email"
                 className="w-full py-3 outline-none"
               />
@@ -52,6 +111,9 @@ function Login() {
 
               <input
                 type={showPassword ? 'text' : 'password'}
+                name="password"
+                value={formData.password}
+                onChange={handleChange}
                 placeholder="Enter your password"
                 className="w-full py-3 outline-none"
               />
@@ -83,9 +145,10 @@ function Login() {
 
           <button
             type="submit"
-            className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700"
+            disabled={loading}
+            className="w-full rounded-lg bg-blue-600 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Login to Account
+            {loading ? 'Logging in...' : 'Login to Account'}
           </button>
 
         </form>
