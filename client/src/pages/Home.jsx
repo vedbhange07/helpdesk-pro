@@ -66,11 +66,33 @@ function App() {
         </p>
 
         <button
-          onClick={() => navigate('/login')}
-          className="mt-9 rounded-lg bg-blue-600 px-8 py-3.5 font-semibold text-white shadow-lg shadow-blue-200 hover:bg-blue-700"
-        >
-          Explore HelpDesk Pro
-        </button>
+  onClick={() => {
+    if (!isAuthenticated) {
+      navigate('/login')
+      return
+    }
+
+    switch (user?.role) {
+      case 'customer':
+        navigate('/customer/dashboard')
+        break
+
+      case 'agent':
+        navigate('/agent/dashboard')
+        break
+
+      case 'admin':
+        navigate('/admin/dashboard')
+        break
+
+      default:
+        navigate('/login')
+    }
+  }}
+  className="mt-9 rounded-lg bg-blue-600 px-8 py-3.5 font-semibold text-white shadow-lg shadow-blue-200 hover:bg-blue-700"
+>
+  Explore HelpDesk Pro
+</button>
 
         <div className="mt-20 grid w-full gap-6 md:grid-cols-3">
           <Feature

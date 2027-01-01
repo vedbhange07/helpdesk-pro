@@ -1,30 +1,15 @@
 
-import { Headset, Ticket, Clock, CheckCircle } from 'lucide-react'
+import { Ticket, Clock, CheckCircle } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import DashboardLayout from '../../layouts/DashboardLayout'
 
 function CustomerDashboard() {
   const { user } = useAuth()
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <DashboardLayout>
 
-      <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4 md:px-12">
-        <div className="flex items-center gap-3">
-          <div className="rounded-lg bg-blue-600 p-2 text-white">
-            <Headset size={24} />
-          </div>
-
-          <h1 className="text-xl font-bold text-slate-900">
-            HelpDesk Pro
-          </h1>
-        </div>
-
-        <span className="text-sm font-medium text-slate-600">
-          Customer Dashboard
-        </span>
-      </header>
-
-      <main className="mx-auto max-w-6xl px-6 py-12">
+      <div className="mx-auto max-w-6xl px-6 py-12">
 
         <h2 className="text-3xl font-bold text-slate-900">
           Welcome, {user?.name}!
@@ -57,6 +42,7 @@ function CustomerDashboard() {
         </div>
 
         <div className="mt-10 rounded-xl border border-slate-200 bg-white p-8">
+
           <h3 className="text-xl font-bold text-slate-900">
             Get Support
           </h3>
@@ -65,16 +51,19 @@ function CustomerDashboard() {
             Need assistance? You will be able to create and track
             support tickets from your customer dashboard.
           </p>
+
         </div>
 
-      </main>
-    </div>
+      </div>
+
+    </DashboardLayout>
   )
 }
 
 function DashboardCard({ icon, title, description }) {
   return (
     <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+
       <div className="mb-4 inline-flex rounded-lg bg-blue-100 p-3 text-blue-600">
         {icon}
       </div>
@@ -86,6 +75,7 @@ function DashboardCard({ icon, title, description }) {
       <p className="mt-2 text-sm leading-6 text-slate-600">
         {description}
       </p>
+
     </div>
   )
 }

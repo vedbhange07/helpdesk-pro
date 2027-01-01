@@ -39,12 +39,28 @@ function Login() {
   try {
     setLoading(true)
 
-    await login({
-      email: email.trim(),
-      password,
-    })
+    const response = await login({
+  email: email.trim(),
+  password,
+})
 
-    navigate('/')
+// Redirect according to the user's role
+switch (response.user.role) {
+  case 'customer':
+    navigate('/customer/dashboard')
+    break
+
+  case 'agent':
+    navigate('/agent/dashboard')
+    break
+
+  case 'admin':
+    navigate('/admin/dashboard')
+    break
+
+  default:
+    setError('Your account has an unrecognized role.')
+}
 
   } catch (err) {
     setError(
