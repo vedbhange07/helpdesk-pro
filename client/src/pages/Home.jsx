@@ -1,7 +1,17 @@
 
-import { Headset, ShieldCheck, Zap } from 'lucide-react'
+import { Headset, ShieldCheck, Zap, LogOut } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext'
 
 function App() {
+  const navigate = useNavigate()
+  const { user, isAuthenticated, logout } = useAuth()
+
+  const handleLogout = () => {
+    logout()
+    navigate('/login')
+  }
+
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="flex items-center justify-between border-b border-slate-200 bg-white px-6 py-4 md:px-12">
@@ -14,9 +24,30 @@ function App() {
           </h1>
         </div>
 
-        <button className="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700">
-          Get Started
-        </button>
+        <div className="flex items-center gap-4">
+          {isAuthenticated ? (
+            <>
+              <span className="hidden text-sm font-medium text-slate-700 sm:block">
+                Welcome, {user?.name}
+              </span>
+
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 rounded-lg bg-red-600 px-5 py-2.5 font-medium text-white hover:bg-red-700"
+              >
+                <LogOut size={18} />
+                Logout
+              </button>
+            </>
+          ) : (
+            <button
+              onClick={() => navigate('/login')}
+              className="rounded-lg bg-blue-600 px-5 py-2.5 font-medium text-white hover:bg-blue-700"
+            >
+              Get Started
+            </button>
+          )}
+        </div>
       </header>
 
       <main className="mx-auto flex max-w-6xl flex-col items-center px-6 py-24 text-center">
@@ -34,7 +65,10 @@ function App() {
           and deliver better support experiences with HelpDesk Pro.
         </p>
 
-        <button className="mt-9 rounded-lg bg-blue-600 px-8 py-3.5 font-semibold text-white shadow-lg shadow-blue-200 hover:bg-blue-700">
+        <button
+          onClick={() => navigate('/login')}
+          className="mt-9 rounded-lg bg-blue-600 px-8 py-3.5 font-semibold text-white shadow-lg shadow-blue-200 hover:bg-blue-700"
+        >
           Explore HelpDesk Pro
         </button>
 
