@@ -13,6 +13,7 @@ import CustomerTickets from './pages/customer/CustomerTickets'
 import AgentDashboard from './pages/agent/AgentDashboard'
 import AdminDashboard from './pages/admin/AdminDashboard'
 import CreateTicket from './pages/customer/CreateTicket'
+import CustomerTicketDetails from './pages/customer/CustomerTicketDetails'
 
 function App() {
   return (
@@ -42,6 +43,10 @@ function App() {
           path="/customer/create-ticket"
           element={<CreateTicket />}
        />
+       <Route
+        path="/customer/tickets/:ticketId"
+        element={<CustomerTicketDetails />}
+      />
         </Route>
 
         {/* Agent routes */}

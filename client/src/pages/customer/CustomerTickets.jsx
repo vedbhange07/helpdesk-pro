@@ -1,6 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { Ticket, RefreshCw } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
 import DashboardLayout from '../../layouts/DashboardLayout'
 import { getMyTickets } from '../../services/ticketService'
@@ -133,9 +134,12 @@ function CustomerTickets() {
                   <tr key={ticket._id} className="hover:bg-slate-50">
 
                     <td className="px-6 py-4">
-                      <p className="font-semibold text-slate-900">
+                      <Link
+                        to={`/customer/tickets/${ticket._id}`}
+                        className="font-semibold text-blue-600 hover:text-blue-800 hover:underline"
+                      >
                         {ticket.title}
-                      </p>
+                      </Link>
 
                       <p className="mt-1 max-w-xs truncate text-xs text-slate-500">
                         {ticket.description}
