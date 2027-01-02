@@ -8,8 +8,11 @@ import Register from './pages/auth/Register'
 import ProtectedRoute from './components/ProtectedRoute'
 
 import CustomerDashboard from './pages/customer/CustomerDashboard'
+import CustomerTickets from './pages/customer/CustomerTickets'
+
 import AgentDashboard from './pages/agent/AgentDashboard'
 import AdminDashboard from './pages/admin/AdminDashboard'
+import CreateTicket from './pages/customer/CreateTicket'
 
 function App() {
   return (
@@ -31,6 +34,14 @@ function App() {
             path="/customer/dashboard"
             element={<CustomerDashboard />}
           />
+          <Route
+            path="/customer/tickets"
+            element={<CustomerTickets />}
+          />
+          <Route
+          path="/customer/create-ticket"
+          element={<CreateTicket />}
+       />
         </Route>
 
         {/* Agent routes */}

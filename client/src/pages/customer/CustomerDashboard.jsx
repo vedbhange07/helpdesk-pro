@@ -1,5 +1,6 @@
 
-import { Ticket, Clock, CheckCircle } from 'lucide-react'
+import { Ticket, Clock, CheckCircle, PlusCircle } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import DashboardLayout from '../../layouts/DashboardLayout'
 
@@ -41,20 +42,24 @@ function CustomerDashboard() {
 
         </div>
 
-        <div className="mt-10 rounded-xl border border-slate-200 bg-white p-8">
+        <h3 className="text-xl font-bold text-slate-900">
+    Get Support
+  </h3>
 
-          <h3 className="text-xl font-bold text-slate-900">
-            Get Support
-          </h3>
+  <p className="mt-3 text-slate-600">
+    Need assistance? Create a support ticket and our team
+    will help you resolve your issue.
+  </p>
 
-          <p className="mt-3 text-slate-600">
-            Need assistance? You will be able to create and track
-            support tickets from your customer dashboard.
-          </p>
+  <Link
+    to="/customer/create-ticket"
+    className="mt-6 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+  >
+    <PlusCircle size={18} />
+    Create New Ticket
+  </Link>
 
-        </div>
-
-      </div>
+</div>
 
     </DashboardLayout>
   )
