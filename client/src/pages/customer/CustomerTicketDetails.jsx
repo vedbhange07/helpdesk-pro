@@ -1,8 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, Ticket, User, Calendar } from 'lucide-react'
-
+import { ArrowLeft, Ticket, User, Calendar, Copy, Check } from 'lucide-react'
 import DashboardLayout from '../../layouts/DashboardLayout'
 import { getTicketById } from '../../services/ticketService'
 
@@ -12,6 +11,20 @@ function CustomerTicketDetails() {
   const [ticket, setTicket] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [copied, setCopied] = useState(false)
+
+  const handleCopyTicketId = async () => {
+  try {
+    await navigator.clipboard.writeText(ticket._id)
+    setCopied(true)
+
+    setTimeout(() => {
+      setCopied(false)
+    }, 2000)
+  } catch (error) {
+    console.error('Failed to copy Ticket ID:', error)
+  }
+}
 
   useEffect(() => {
     const fetchTicket = async () => {
@@ -83,6 +96,19 @@ function CustomerTicketDetails() {
         </Link>
 
       </div>
+            <div className="mb-8">
+        <p className="mb-2 text-sm font-medium text-blue-600">
+          CUSTOMER SUPPORT
+        </p>
+
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+          Ticket Details
+        </h1>
+
+        <p className="mt-2 text-sm text-slate-500">
+          View your support request and track its progress.
+        </p>
+      </div>
 
         {loading ? (
           <div className="rounded-xl border border-slate-200 bg-white p-12 text-center">
@@ -97,7 +123,7 @@ function CustomerTicketDetails() {
         ) : ticket ? (
           <div className="space-y-6">
 
-            <div className="rounded-xl border border-slate-200 bg-white p-8">
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition-shadow duration-200 hover:shadow-md">
 
               <div className="mb-6 flex items-start justify-between gap-4">
                 <div>
@@ -110,16 +136,31 @@ function CustomerTicketDetails() {
                     {ticket.title}
                   </h2>
 
-                  <p className="mt-2 text-sm text-slate-500">
-                    Ticket ID: {ticket._id}
-                  </p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <p className="text-xs text-slate-500">
+                      Ticket Reference:
+                    </p>
+
+                    <span className="rounded-md bg-slate-100 px-2 py-1 font-mono text-xs font-medium text-slate-700">
+                      #{ticket._id}
+                    </span>
+
+                    <button
+                      onClick={handleCopyTicketId}
+                      className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-blue-600 transition hover:bg-blue-50"
+                    >
+                      {copied ? <Check size={14} /> : <Copy size={14} />}
+                      {copied ? 'Copied!' : 'Copy ID'}
+                    </button>
+                  </div>
                 </div>
 
                 <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${getStatusStyle(ticket.status)}`}
-                >
-                  {ticket.status}
-                </span>
+                className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold capitalize ${getStatusStyle(ticket.status)}`}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
+                {ticket.status}
+              </span>
               </div>
 
               <div className="border-t border-slate-200 pt-6">
@@ -141,21 +182,22 @@ function CustomerTicketDetails() {
                 Ticket Information
               </h3>
 
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-4 sm:grid-cols-2">
 
-                <div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
                   <p className="mb-2 text-sm text-slate-500">
                     Priority
                   </p>
 
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-semibold capitalize ${getPriorityStyle(ticket.priority)}`}
+                    className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold capitalize ${getPriorityStyle(ticket.priority)}`}
                   >
+                    <span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />
                     {ticket.priority}
                   </span>
                 </div>
 
-                <div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
                   <p className="mb-2 text-sm text-slate-500">
                     Assigned Agent
                   </p>
@@ -166,7 +208,7 @@ function CustomerTicketDetails() {
                   </div>
                 </div>
 
-                <div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
                   <p className="mb-2 text-sm text-slate-500">
                     Created At
                   </p>
@@ -177,7 +219,7 @@ function CustomerTicketDetails() {
                   </div>
                 </div>
 
-                <div>
+                <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
                   <p className="mb-2 text-sm text-slate-500">
                     Last Updated
                   </p>
@@ -190,9 +232,96 @@ function CustomerTicketDetails() {
 
               </div>
             </div>
+                        {/* Ticket Activity Timeline */}
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+
+              <h3 className="mb-6 text-lg font-bold text-slate-900">
+                Ticket Activity
+              </h3>
+
+              <div className="relative ml-2 space-y-6 border-l-2 border-slate-200 pl-6">
+
+                {/* Ticket Created */}
+                <div className="relative">
+                  <span className="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-blue-100 ring-4 ring-white">
+                    <span className="h-2 w-2 rounded-full bg-blue-600" />
+                  </span>
+
+                  <h4 className="text-sm font-semibold text-slate-900">
+                    Ticket Created
+                  </h4>
+
+                  <p className="mt-1 text-sm text-slate-500">
+                    Your support request was successfully submitted.
+                  </p>
+
+                  <p className="mt-2 text-xs text-slate-400">
+                    {new Date(ticket.createdAt).toLocaleString()}
+                  </p>
+                </div>
+                {/* Assigned Agent */}
+                      {ticket.assignedAgent && (
+                        <div className="relative">
+                          <span className="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-purple-100 ring-4 ring-white">
+                            <span className="h-2 w-2 rounded-full bg-purple-600" />
+                          </span>
+
+                          <h4 className="text-sm font-semibold text-slate-900">
+                            Assigned Agent
+                          </h4>
+
+                          <p className="mt-1 text-sm text-slate-500">
+                            Your ticket is currently assigned to {ticket.assignedAgent.name}.
+                          </p>
+                        </div>
+                      )}
+
+                {/* Current Status */}
+                <div className="relative">
+                  <span className="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-green-100 ring-4 ring-white">
+                    <span className="h-2 w-2 rounded-full bg-green-600" />
+                  </span>
+
+                  <h4 className="text-sm font-semibold text-slate-900">
+                    Current Status: <span className="capitalize">{ticket.status}</span>
+                  </h4>
+
+                  <p className="mt-1 text-sm text-slate-500">
+                    {ticket.status === 'open' &&
+                      'Your support request has been received and is awaiting attention.'}
+
+                    {ticket.status === 'in-progress' &&
+                      'An agent is currently working on your support request.'}
+
+                    {ticket.status === 'resolved' &&
+                      'Your support request has been successfully resolved.'}
+
+                    {ticket.status === 'closed' &&
+                      'This support ticket has been closed.'}
+                  </p>
+                </div>
+
+                {/* Last Updated */}
+                <div className="relative">
+                  <span className="absolute -left-[31px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 ring-4 ring-white">
+                    <span className="h-2 w-2 rounded-full bg-slate-600" />
+                  </span>
+
+                  <h4 className="text-sm font-semibold text-slate-900">
+                    Last Updated
+                  </h4>
+
+                  <p className="mt-1 text-xs text-slate-400">
+                    {new Date(ticket.updatedAt).toLocaleString()}
+                  </p>
+                </div>
+
+              </div>
+            </div>
 
           </div>
         ) : null}
+        
 
       </div>
     </DashboardLayout>
