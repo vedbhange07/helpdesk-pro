@@ -62,16 +62,27 @@ function CustomerTicketDetails() {
   }
 
   return (
-    <DashboardLayout>
-      <div className="mx-auto max-w-4xl px-6 py-12">
+  <DashboardLayout>
+    <div className="mx-auto max-w-4xl px-6 py-12">
+
+      <div className="mb-8 flex flex-wrap items-center gap-6">
 
         <Link
           to="/customer/tickets"
-          className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700"
         >
           <ArrowLeft size={18} />
           Back to My Tickets
         </Link>
+
+        <Link
+          to="/customer/dashboard"
+          className="text-sm font-semibold text-slate-600 hover:text-slate-900"
+        >
+          Back to Dashboard
+        </Link>
+
+      </div>
 
         {loading ? (
           <div className="rounded-xl border border-slate-200 bg-white p-12 text-center">

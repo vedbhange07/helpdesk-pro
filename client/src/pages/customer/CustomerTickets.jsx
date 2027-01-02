@@ -68,26 +68,40 @@ function CustomerTickets() {
 
       <div className="mx-auto max-w-6xl px-6 py-12">
 
-        <div className="mb-8 flex items-center justify-between">
-          <div>
-            <h2 className="text-3xl font-bold text-slate-900">
-              My Tickets
-            </h2>
+        
+<div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+  <div>
+    <h2 className="text-3xl font-bold text-slate-900">
+      My Tickets
+    </h2>
 
-            <p className="mt-2 text-slate-600">
-              View and track your support requests.
-            </p>
-          </div>
+    <p className="mt-2 text-slate-600">
+      View and track your support requests.
+    </p>
+  </div>
 
-          <button
-            onClick={() => fetchTickets(currentPage)}
-            disabled={loading}
-            className="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
-          >
-            <RefreshCw size={16} />
-            Refresh
-          </button>
-        </div>
+  <div className="flex items-center gap-3">
+
+    <button
+      onClick={() => fetchTickets(currentPage)}
+      disabled={loading}
+      className="flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+    >
+      <RefreshCw size={16} />
+      Refresh
+    </button>
+
+    <Link
+      to="/customer/create-ticket"
+      className="flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
+    >
+      <Ticket size={16} />
+      Create New Ticket
+    </Link>
+
+  </div>
+</div>
+
 
         {loading ? (
           <div className="rounded-xl border border-slate-200 bg-white p-12 text-center">
@@ -102,17 +116,25 @@ function CustomerTickets() {
         ) : tickets.length === 0 ? (
           <div className="rounded-xl border border-slate-200 bg-white p-12 text-center">
 
-            <Ticket className="mx-auto mb-4 text-slate-400" size={40} />
+  <Ticket className="mx-auto mb-4 text-slate-400" size={40} />
 
-            <h3 className="text-lg font-semibold text-slate-900">
-              No tickets found
-            </h3>
+  <h3 className="text-lg font-semibold text-slate-900">
+    No tickets found
+  </h3>
 
-            <p className="mt-2 text-sm text-slate-600">
-              You haven't created any support tickets yet.
-            </p>
+  <p className="mt-2 text-sm text-slate-600">
+    You haven't created any support tickets yet.
+  </p>
 
-          </div>
+  <Link
+    to="/customer/create-ticket"
+    className="mt-6 inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+  >
+    <Ticket size={16} />
+    Create Your First Ticket
+  </Link>
+
+</div>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
 
